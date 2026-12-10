@@ -341,7 +341,7 @@
 
   /* ============ 3. TILT 3D SUAVE EN TARJETAS CLAVE ============ */
   function bindTiltCard(el) {
-    if (el.dataset.tiltBound) return;
+    if (el.dataset.tiltBound || el.classList.contains("blog-card") || el.closest("#blog-grid")) return;
     el.dataset.tiltBound = "1";
 
     el.addEventListener("mousemove", function (e) {

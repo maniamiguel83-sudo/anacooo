@@ -194,12 +194,16 @@ input[type=range]{width:100%;accent-color:var(--green)}
 
 /* ---------- Blog Analítico y Artículos Técnicos ---------- */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.blog-card{padding:26px;display:flex;transition:border-color .22s ease,transform .22s ease}
-.blog-card .tilt-in{display:flex;flex-direction:column;gap:.8rem;width:100%}
+.blog-card{position:relative;padding:26px;display:flex;flex-direction:column;gap:.8rem;transition:border-color .22s ease,box-shadow .22s ease;cursor:pointer}
+.blog-card::before,.blog-card::after{pointer-events:none}
+.blog-card:hover{border-color:var(--line-cyan);box-shadow:0 22px 56px rgba(2,8,18,.62),0 0 0 1px rgba(53,211,230,.14)}
 .blog-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
 .blog-read{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
 .blog-card h3{font-size:1.12rem;line-height:1.35;color:var(--text)}
 .blog-card p{color:var(--muted);font-size:.92rem;flex:1}
+.blog-actions{margin-top:auto;padding-top:.25rem}
+.blog-card [data-read]{position:relative;z-index:10;cursor:pointer}
+.blog-card [data-read]:hover{transform:none;background:rgba(0,140,158,.24);border-color:var(--cyan-2)}
 .modal-backdrop{position:fixed;inset:0;z-index:95;background:rgba(5,14,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
 .modal-backdrop[hidden]{display:none}
 .modal-dialog{width:min(760px,100%);max-height:86vh;overflow:auto;padding:30px;position:relative;border:1px solid var(--line-cyan)}

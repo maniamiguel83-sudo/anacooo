@@ -223,9 +223,18 @@
       if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
     }
 
-    grid.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-read]"); if (!btn) return;
-      openArticle(btn.dataset.read, btn);
+    grid.querySelectorAll("[data-read]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openArticle(btn.dataset.read, btn);
+      });
+    });
+    grid.querySelectorAll(".blog-card[data-article]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (window.getSelection && String(window.getSelection())) return;
+        var opener = card.querySelector("[data-read]") || card;
+        openArticle(card.dataset.article, opener);
+      });
     });
     $("#blog-modal-close").addEventListener("click", closeModal);
     $("#blog-modal-done").addEventListener("click", closeModal);
