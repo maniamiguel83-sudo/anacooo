@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · ANACO</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="nav"><div class="container">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="t">ANACO</span></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="index.html">Inicio</a><a href="index.html#catalogo">Servicios</a><a href="index.html#contacto">Contacto</a>
+    <a class="cart-link" href="carrito.html">Carrito <span class="badge" data-cart-count>0</span></a>
+  </nav>
+</div></header>
+<main class="page"><div class="container"><div class="crumbs"><a href="carrito.html">Carrito</a> / Checkout</div><h1>Checkout</h1>
+<div class="stepper" id="stepper"><div class="on" data-s="1">Paso 1 · Datos de facturación (ficticios)</div><div data-s="2">Paso 2 · Pago simulado</div></div>
+<div class="cart-layout"><div>
+<form class="glass detail panel" id="paso1" novalidate style="display:block;margin:0">
+  <div class="warn">Laboratorio académico: usa datos inventados. Lo que escribas no se guarda ni se envía a Google Analytics.</div>
+  <div class="form-grid">
+    <div class="field"><label for="k-nombre">Nombre o empresa (ficticio)</label><input class="input" id="k-nombre" required autocomplete="off"></div>
+    <div class="field"><label for="k-nit">NIT o documento (ficticio)</label><input class="input" id="k-nit" required autocomplete="off"></div>
+    <div class="field"><label for="k-correo">Correo de referencia (ficticio)</label><input class="input" id="k-correo" required autocomplete="off" placeholder="ejemplo@correo-ficticio.test"></div>
+    <div class="field"><label for="k-ciudad">Ciudad</label><input class="input" id="k-ciudad" required autocomplete="off"></div>
+  </div>
+  <p class="msg err" id="e1" role="alert" hidden>Completa los cuatro campos para continuar.</p>
+  <button class="btn btn-primary" type="submit">Continuar al pago simulado</button>
+</form>
+<form class="glass detail panel" id="paso2" novalidate style="display:none;margin:0">
+  <div class="warn">No se procesa ningún pago. No escribas números de tarjeta ni datos bancarios reales: este paso solo registra el método elegido.</div>
+  <label class="radio-card"><input type="radio" name="metodo" value="tarjeta_simulada" checked> Tarjeta (simulada)</label>
+  <label class="radio-card"><input type="radio" name="metodo" value="pse_simulado"> PSE (simulado)</label>
+  <label class="radio-card"><input type="radio" name="metodo" value="transferencia_simulada"> Transferencia (simulada)</label>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-ghost" type="button" id="atras">Volver</button><button class="btn btn-primary" type="submit">Confirmar pedido simulado</button></div>
+</form></div>
+<aside class="glass summary" id="resumen"></aside></div></div></main>
+<footer class="footer"><div class="container">
+  <div><strong style="color:var(--text)">ANACO S.A.S.</strong> · Sitio académico ficticio. Sin pagos reales ni datos personales almacenados.</div>
+  <div>Universidad del Tolima · Ibagué, Colombia</div>
+</div></footer>
+<script src="js/config.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

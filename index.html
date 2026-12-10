@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANACO · Analítica de Comercio Colombiano</title>
+<meta name="description" content="ANACO S.A.S. (ficticia): analítica predictiva para exportaciones no tradicionales colombianas. Laboratorio académico de GA4 · Universidad del Tolima.">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="nav"><div class="container">
+  <a class="brand" href="index.html"><span class="brand-mark"></span><span class="t">ANACO</span></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#demo">Demo</a><a href="#catalogo">Servicios</a><a href="#como-funciona">Cómo funciona</a>
+    <a href="#por-que">¿Por qué ANACO?</a><a href="#vlogs">Vlogs</a><a href="#resenas">Reseñas</a>
+    <a href="#equipo">Equipo</a><a href="#contacto">Contacto</a>
+    <a class="cart-link" href="carrito.html">Carrito <span class="badge" data-cart-count>0</span></a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" data-section="hero"><div class="container hero-grid">
+  <div>
+    <span class="academic-note">Sitio académico ficticio · Universidad del Tolima · Ibagué</span>
+    <h1>Datos reales que anticipan mercados, <em>predicciones que impulsan exportaciones</em></h1>
+    <p class="lead">ANACO convierte datos de la DIAN, el DANE, TradeMap y UN Comtrade en proyecciones con margen de error visible, para cacao, frutas, flores, confecciones y manufacturas colombianas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#demo" data-cta="hero_demo">Probar la demo en vivo</a>
+      <a class="btn btn-ghost" href="#catalogo" data-cta="hero_catalogo">Ver servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>4</strong>fuentes oficiales</div>
+      <div><strong>±3,8 %</strong>MAPE de ejemplo</div>
+      <div><strong>5</strong>servicios</div>
+    </div>
+  </div>
+  <div class="globe-wrap">
+    <canvas id="globe" aria-label="Globo 3D con rutas comerciales desde Colombia hacia EE. UU., Unión Europea, Alianza del Pacífico y Asia" role="img"></canvas>
+    <div class="globe-legend"><span class="tag green">Colombia</span><span class="tag">EE. UU.</span><span class="tag">Unión Europea</span><span class="tag">Alianza del Pacífico</span><span class="tag">Asia</span></div>
+  </div>
+</div></section>
+
+<section class="section" id="demo" data-section="demo"><div class="container">
+  <div class="section-head">
+    <h2>ANACO 360 Live Sandbox</h2>
+    <p>Cambia de partida arancelaria, de vista y mueve el simulador. La gráfica se recalcula al instante y muestra el cono de incertidumbre de la proyección.</p>
+    <p style="margin-top:.7rem"><span class="academic-note">Datos de ejemplo académicos</span></p>
+  </div>
+  <div class="demo" id="demo-root">
+    <div class="glass demo-panel">
+      <div class="demo-top">
+        <div class="chip-row" id="demo-partidas" role="tablist" aria-label="Partida arancelaria"></div>
+      </div>
+      <div class="chip-row" id="demo-vistas" style="margin-bottom:14px" role="tablist" aria-label="Vista">
+        <button class="chip is-active" data-view="dem" type="button">Demanda</button>
+        <button class="chip" data-view="fob" type="button">Precios FOB</button>
+        <button class="chip" data-view="mar" type="button">Escenarios de margen</button>
+      </div>
+      <div class="chart-box" id="demo-chart"></div>
+      <div class="kpis" id="demo-kpis"></div>
+    </div>
+    <div class="glass demo-panel">
+      <h3 style="margin-bottom:1rem">Simulador de costo y volumen</h3>
+      <div class="field"><label for="sim-costo">Costo FOB propio: <b id="sim-costo-v"></b> USD/t</label><input type="range" id="sim-costo"></div>
+      <div class="field"><label for="sim-vol">Volumen por embarque: <b id="sim-vol-v"></b> t</label><input type="range" id="sim-vol" min="5" max="200" step="5" value="40"></div>
+      <p class="muted" style="font-size:.88rem">El precio de mercado proyectado sale del promedio de los próximos 6 meses. Los escenarios aplican −8 %, 0 % y +8 % sobre ese precio. La banda ±3,8 % es el MAPE de ejemplo del modelo.</p>
+      <div class="prism-stage" aria-hidden="true">
+        <div class="prism-ring"></div>
+        <div class="prism-float">
+          <div class="prism-tilt" id="anaco-prism-tilt">
+            <div class="prism-cube">
+              <div class="prism-face cyan f-front"></div>
+              <div class="prism-face green f-back"></div>
+              <div class="prism-face green f-right"></div>
+              <div class="prism-face cyan f-left"></div>
+              <div class="prism-face cyan f-top"></div>
+              <div class="prism-face green f-bottom"></div>
+              <div class="prism-core"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <span class="prism-caption">ANACO 3D · Proyección multicapa</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="catalogo" data-section="catalogo"><div class="container">
+  <div class="section-head"><h2>Servicios ANACO</h2><p>Cinco formas de empezar: una plataforma, dos módulos y servicios con acompañamiento humano. Precios ficticios en pesos colombianos, sin IVA.</p></div>
+  <div class="filters">
+    <div class="chip-row" id="f-tipo" aria-label="Filtrar por tipo">
+      <button class="chip is-active" data-tipo="Todos" type="button">Todos</button>
+      <button class="chip" data-tipo="SaaS" type="button">Plataforma (SaaS)</button>
+      <button class="chip" data-tipo="Servicio" type="button">Servicios profesionales</button>
+    </div>
+    <label class="visually-hidden" for="f-sector">Sector</label>
+    <select class="select" id="f-sector" style="width:auto">
+      <option>Todos los sectores</option><option>Cacao</option><option>Frutas</option><option>Flores</option><option>Confecciones</option><option>Manufacturas</option>
+    </select>
+  </div>
+  <div class="grid-prod tilt-scene" id="catalogo-grid"></div>
+</div></section>
+
+<section class="section" id="como-funciona" data-section="como_funciona"><div class="container">
+  <div class="section-head"><h2>Cómo funciona</h2><p>De la fuente oficial a la decisión, en cuatro pasos que puedes revisar uno por uno.</p></div>
+  <div class="bento tilt-scene">
+    <div class="glass cell b-4 tilt"><div class="step-n">1</div><h3>Recolectamos</h3><p>Descargamos series de comercio exterior y registramos fuente y fecha de cada dato.</p><div class="sources"><span class="tag">DIAN</span><span class="tag">DANE</span><span class="tag">TradeMap</span><span class="tag">UN Comtrade</span></div></div>
+    <div class="glass cell b-4 tilt"><div class="step-n">2</div><h3>Limpiamos y verificamos</h3><p>Cruzamos las fuentes, corregimos unidades y partidas, y dejamos constancia de lo que cambiamos.</p></div>
+    <div class="glass cell b-4 tilt"><div class="step-n">3</div><h3>Proyectamos</h3><p>Modelamos demanda y precios, y medimos el error con validación retrospectiva (MAPE/WAPE).</p></div>
+    <div class="glass cell b-12 tilt" style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap"><div class="step-n" style="margin:0">4</div><div style="flex:1;min-width:240px"><h3>Validamos con una persona</h3><p>Un analista revisa resultados y supuestos contigo antes de que los publiques o los uses para decidir.</p></div></div>
+  </div>
+</div></section>
+
+<section class="section" id="por-que" data-section="por_que"><div class="container">
+  <div class="section-head"><h2>¿Por qué ANACO?</h2><p>No prometemos certezas. Mostramos de dónde sale cada número y cuánto puede equivocarse.</p></div>
+  <div class="bento tilt-scene">
+    <div class="glass cell b-5 tilt"><h3>Cada dato tiene fuente y fecha</h3><p>Abres una cifra y ves quién la publicó y cuándo. Si una fuente cambia, el cambio queda registrado.</p><div class="sources"><span class="tag green">Verificable</span><span class="tag">DIAN</span><span class="tag">DANE</span><span class="tag">TradeMap</span><span class="tag">UN Comtrade</span></div></div>
+    <div class="glass cell b-7 tilt">
+      <h3>Comparación transparente</h3>
+      <table class="compare"><thead><tr><th></th><th>ANACO</th><th>Informe genérico</th></tr></thead><tbody>
+        <tr><th>Fuente y fecha por dato</th><td class="yes">Sí</td><td class="no">A veces</td></tr>
+        <tr><th>Margen de error visible</th><td class="yes">MAPE/WAPE en cada proyección</td><td class="no">No se informa</td></tr>
+        <tr><th>Revisión humana</th><td class="yes">Antes de publicar</td><td class="no">No incluida</td></tr>
+        <tr><th>Enfoque en exportaciones no tradicionales</th><td class="yes">Sí</td><td class="no">Cobertura general</td></tr>
+      </tbody></table>
+    </div>
+    <div class="glass cell b-6 tilt"><h3>Cono de incertidumbre</h3><p>La proyección se dibuja con una banda que se ensancha con el tiempo, porque predecir seis meses adelante es más difícil que predecir uno.</p></div>
+    <div class="glass cell b-6 tilt"><h3>Acompañamiento humano</h3><p>Hablamos contigo para interpretar los resultados y decidir qué hacer con ellos.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="vlogs" data-section="vlogs"><div class="container">
+  <div class="section-head"><h2>Vlogs y cápsulas ANACO</h2><p>Tres cápsulas cortas, animadas en el navegador, sobre cómo leer una proyección sin dejarte engañar por ella.</p><p style="margin-top:.7rem"><span class="academic-note">Cápsulas ilustrativas · contenido académico</span></p></div>
+  <div class="vlog">
+    <div class="glass player">
+      <canvas id="vlog-canvas" width="960" height="540" aria-label="Reproductor de cápsulas animadas"></canvas>
+      <div class="player-bar">
+        <button class="btn btn-primary btn-sm" id="vlog-play" type="button">▶ Reproducir</button>
+        <input type="range" id="vlog-seek" min="0" max="100" value="0" step="0.1" aria-label="Posición de la cápsula">
+        <span class="time" id="vlog-time">0:00 / 0:00</span>
+      </div>
+    </div>
+    <div class="glass demo-panel">
+      <div class="ep-list" id="vlog-eps"></div>
+      <h3 style="font-size:1rem;margin-bottom:.4rem">Resumen y guion</h3>
+      <p class="muted" id="vlog-resumen" style="font-size:.9rem;margin-bottom:.6rem"></p>
+      <div class="script" id="vlog-script"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="resenas" data-section="resenas"><div class="container">
+  <div class="section-head"><h2>Reseñas y escenarios de prueba</h2><p>Casos inventados para practicar el análisis. No son clientes reales ni resultados garantizados.</p></div>
+  <div class="reviews tilt-scene">
+    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Con la proyección de cacao entendimos que el precio podía bajar y negociamos el contrato con otro plazo.”</p><strong>Cacao Sierra Verde (ficticia)</strong><small class="muted">Escenario ilustrativo · cacao y derivados</small></article>
+    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“El cono de incertidumbre nos ayudó a explicarle a la junta por qué no hay un único número correcto.”</p><strong>Frutas del Alto Magdalena (ficticia)</strong><small class="muted">Simulación académica · frutas frescas</small></article>
+    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Comparar nuestro costo con el precio proyectado nos mostró en qué referencias estábamos perdiendo margen.”</p><strong>Textiles Andinos Pro (ficticia)</strong><small class="muted">Escenario ilustrativo · confecciones</small></article>
+    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“La sesión de acompañamiento fue lo más útil: nos corrigieron un supuesto de volumen antes de decidir.”</p><strong>Manufacturas del Cauca (ficticia)</strong><small class="muted">Simulación académica · manufacturas</small></article>
+  </div>
+</div></section>
+
+<section class="section" id="equipo" data-section="equipo"><div class="container">
+  <div class="section-head"><h2>Equipo fundador</h2><p>Cuatro cofundadores con perfiles complementarios en tecnología, datos, comercio exterior y gestión comercial.</p></div>
+  <div class="team tilt-scene">
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">AC</div><h3>Andrés Felipe Cujiño Quiñones</h3><span class="role">Cofundador · Liderazgo técnico</span><p>Arquitectura cloud de la plataforma y de la ingesta de datos.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">MM</div><h3>Miguel Mania Alvarez</h3><span class="role">Cofundador · Analista de datos</span><p>Modelado predictivo y medición del error de cada proyección.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DQ</div><h3>Diego Fernando Quiñonez Pérez</h3><span class="role">Cofundador · Comercio exterior</span><p>Partidas arancelarias, requisitos de acceso y lectura de mercados.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DV</div><h3>David Alejandro Vaquiro García</h3><span class="role">Cofundador · Dirección comercial</span><p>Relación con clientes y soporte funcional de la plataforma.</p></div></article>
+  </div>
+</div></section>
+
+<section class="section" id="contacto" data-section="contacto"><div class="container">
+  <div class="section-head"><h2>Contacto y solicitud de orientación</h2><p>Formulario de práctica: lo que escribas no se guarda ni se envía. Usa datos ficticios.</p></div>
+  <div class="contact">
+    <form class="glass" id="form-contacto" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="c-nombre">Nombre o empresa (ficticio)</label><input class="input" id="c-nombre" required autocomplete="off"></div>
+        <div class="field"><label for="c-canal">Correo o canal de referencia (ficticio)</label><input class="input" id="c-canal" required autocomplete="off" placeholder="ejemplo@correo-ficticio.test"></div>
+        <div class="field full"><label for="c-servicio">Servicio de interés</label><select class="select" id="c-servicio" required></select></div>
+        <div class="field full"><label for="c-mensaje">Mensaje</label><textarea class="textarea" id="c-mensaje" required></textarea></div>
+      </div>
+      <p class="msg err" id="c-error" role="alert" hidden>Completa los cuatro campos para enviar la solicitud simulada.</p>
+      <button class="btn btn-primary" type="submit">Enviar solicitud simulada</button>
+      <div class="receipt" id="c-receipt" hidden role="status"></div>
+    </form>
+    <div class="glass info">
+      <h3>Datos de referencia del proyecto</h3>
+      <ul>
+        <li><b>Operación</b>Remota, 100 % en línea</li>
+        <li><b>Horario</b>Lunes a viernes, 8:00 a. m. a 5:00 p. m. (hora de Colombia)</li>
+        <li><b>Ubicación de referencia</b>Ibagué, Tolima · Universidad del Tolima</li>
+        <li><b>Naturaleza</b>Proyecto académico para un laboratorio de Google Analytics 4. ANACO S.A.S. es una empresa ficticia.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container">
+  <div><strong style="color:var(--text)">ANACO S.A.S.</strong> · Analítica de Comercio Colombiano<br>Sitio académico ficticio. Sin pagos reales, sin base de datos y sin datos personales.</div>
+  <div>Universidad del Tolima · Ibagué, Colombia<br>Datos de ejemplo académicos</div>
+</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/index.js"></script>
+<script src="js/escena-3d.js"></script>
+</body>
+</html>
