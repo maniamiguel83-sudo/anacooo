@@ -30,9 +30,22 @@
 </form>
 <form class="glass detail panel" id="paso2" novalidate style="display:none;margin:0">
   <div class="warn">Pasarela de pago simulada: no se procesan cobros reales ni se almacenan datos bancarios o personales. Este paso solo registra el método de prueba académica elegido.</div>
-  <label class="radio-card"><input type="radio" name="metodo" value="tarjeta_simulada" checked> Tarjeta (simulada)</label>
-  <label class="radio-card"><input type="radio" name="metodo" value="pse_simulado"> PSE (simulado)</label>
-  <label class="radio-card"><input type="radio" name="metodo" value="transferencia_simulada"> Transferencia (simulada)</label>
+  <label class="radio-card">
+    <input type="radio" name="metodo" value="Tarjeta de crédito" checked>
+    <strong>Tarjeta de crédito</strong> — Simulación académica sin cobro real ni captura de datos de tarjeta.
+  </label>
+  <label class="radio-card">
+    <input type="radio" name="metodo" value="PSE">
+    <strong>PSE</strong> — Pagos Seguros en Línea · Simulación académica sin cobro real.
+  </label>
+  <label class="radio-card">
+    <input type="radio" name="metodo" value="Nequi">
+    <strong>Nequi</strong> — Billetera digital · Simulación académica sin cobro real.
+  </label>
+  <label class="radio-card">
+    <input type="radio" name="metodo" value="PayPal">
+    <strong>PayPal</strong> — Pasarela internacional · Simulación académica (moneda y conversión por definir en operación real).
+  </label>
   <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-ghost" type="button" id="atras">Volver</button><button class="btn btn-primary" type="submit">Confirmar pedido simulado</button></div>
 </form></div>
 <aside class="glass summary" id="resumen"></aside></div></div></main>

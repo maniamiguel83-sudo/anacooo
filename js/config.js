@@ -11,6 +11,6 @@
       activa DebugView en GA4. Cámbialo a false para producción.
    ============================================================ */
 window.TIENDA_CONFIG = {
-  GA_MEASUREMENT_ID: "G-Q7Y71HSJ7C",
+  GA_MEASUREMENT_ID: "G-XXXXXXXXXX",
   DEBUG_MODE: true
 };
