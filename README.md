@@ -1,32 +1,33 @@
-# ANACO · Tienda ficticia para el laboratorio académico de GA4
+# ANACO · Tienda de simulación académica para laboratorio GA4
 
-Proyecto empresarial de la **Universidad del Tolima (Ibagué, Colombia)**.
-**ANACO S.A.S.** (*"Analítica de Comercio Colombiano"*) es una empresa **ficticia** que vende una plataforma SaaS y servicios de analítica predictiva para exportaciones no tradicionales colombianas (cacao, frutas, flores, confecciones y manufacturas).
+Proyecto empresarial de la **Universidad del Tolima (Ibagué, Tolima, diciembre de 2026)**.
+**ANACO S.A.S.** (*"Analítica de Comercio Colombiano"*) es una **propuesta del proyecto empresarial** orientada a ofrecer una plataforma SaaS B2B y servicios de analítica predictiva para exportaciones no tradicionales colombianas (cacao y derivados, frutas frescas/procesadas, flores, confecciones y manufacturas seleccionadas; excluye minería y servicios).
 
 > Lema: *"Datos reales que anticipan mercados, predicciones que impulsan exportaciones"*.
 
-Todo es de práctica: **no hay servidor, base de datos ni pagos reales**. Los precios, reseñas y cifras son ejemplos académicos.
+Esta tienda web corresponde a una **simulación académica**: **no hay servidor, base de datos ni pagos reales**, no se almacenan datos personales y los pronósticos presentados son datos ilustrativos de demostración que no garantizan resultados comerciales.
 
-## Equipo fundador
-- Andrés Felipe Cujiño Quiñones: liderazgo técnico y arquitectura cloud
-- Miguel Mania Alvarez: analista de datos y modelado predictivo
-- Diego Fernando Quiñonez Pérez: comercio exterior
-- David Alejandro Vaquiro García: dirección comercial y soporte funcional
+## Directivos y equipo fundador
+- **Andrés Felipe Cujiño Quiñones**: Co-fundador & Liderazgo Técnico / Arquitectura Cloud
+- **Miguel Mania Álvarez**: Co-fundador & Analista de Datos / Modelado Predictivo
+- **Diego Fernando Quiñonez Pérez**: Co-fundador & Especialista en Comercio Exterior
+- **David Alejandro Vaquiro García**: Co-fundador & Dirección Comercial / Soporte Funcional
 
 ## Estructura
 ```
 anaco-tienda/
-├── index.html        Portada: hero 3D, demo, catálogo, cómo funciona, por qué ANACO, vlogs, reseñas, equipo, contacto
+├── index.html        Portada: hero 3D, demo, catálogo, ejes, comparativa, presentación ejecutiva, vlogs, reseñas, equipo, contacto
 ├── producto.html     Detalle dinámico (?id=ANA-001 … ANA-005)
 ├── carrito.html      Cantidades, cupón ANUAL8 (8 %) y resumen de ahorro
-├── checkout.html     Checkout en 2 pasos (datos ficticios → pago simulado)
-├── gracias.html      Factura ficticia y evento purchase (una sola vez)
+├── checkout.html     Checkout en 2 pasos (simulación académica → pasarela de pago simulada)
+├── gracias.html      Comprobante de pedido de prueba académica y evento purchase (una sola vez)
 ├── css/estilos.css   Sistema de diseño, animaciones 3D, responsive y monitor GA4
 └── js/
     ├── config.js     ÚNICO archivo que debes editar
     ├── productos.js  Catálogo y utilidades
     ├── carrito.js    Carrito, cupón y totales
     ├── analytics.js  Capa GA4 y monitor de eventos
+    ├── escena-3d.js  Módulo visual 3D autocontenido (solo index.html)
     └── index.js · producto.js · carrito-page.js · checkout.js · gracias.js
 ```
 

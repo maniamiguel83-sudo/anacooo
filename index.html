@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANACO · Analítica de Comercio Colombiano</title>
-<meta name="description" content="ANACO S.A.S. (ficticia): analítica predictiva para exportaciones no tradicionales colombianas. Laboratorio académico de GA4 · Universidad del Tolima.">
+<meta name="description" content="ANACO S.A.S. (Analítica de Comercio Colombiano): propuesta del proyecto empresarial de analítica predictiva para exportaciones no tradicionales colombianas. Simulación académica GA4 · Universidad del Tolima.">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 <header class="nav"><div class="container">
   <a class="brand" href="index.html"><span class="brand-mark"></span><span class="t">ANACO</span></a>
   <nav class="nav-links" aria-label="Principal">
-    <a href="#demo">Demo</a><a href="#catalogo">Servicios</a><a href="#como-funciona">Cómo funciona</a>
-    <a href="#por-que">¿Por qué ANACO?</a><a href="#vlogs">Vlogs</a><a href="#resenas">Reseñas</a>
-    <a href="#equipo">Equipo</a><a href="#contacto">Contacto</a>
+    <a href="#demo">Demo</a><a href="#catalogo">Servicios</a><a href="#como-funciona">Ejes</a>
+    <a href="#por-que">Comparativa</a><a href="#proyecto">Proyecto</a><a href="#vlogs">Vlogs</a>
+    <a href="#resenas">Escenarios</a><a href="#equipo">Directivos</a><a href="#contacto">Contacto</a>
     <a class="cart-link" href="carrito.html">Carrito <span class="badge" data-cart-count>0</span></a>
   </nav>
 </div></header>
@@ -21,16 +21,18 @@
 <main>
 <section class="hero" data-section="hero"><div class="container hero-grid">
   <div>
-    <span class="academic-note">Sitio académico ficticio · Universidad del Tolima · Ibagué</span>
+    <span class="academic-note">Simulación académica · Universidad del Tolima · Ibagué, dic. 2026</span>
     <h1>Datos reales que anticipan mercados, <em>predicciones que impulsan exportaciones</em></h1>
-    <p class="lead">ANACO convierte datos de la DIAN, el DANE, TradeMap y UN Comtrade en proyecciones con margen de error visible, para cacao, frutas, flores, confecciones y manufacturas colombianas.</p>
+    <p class="lead"><strong>ANACO S.A.S.</strong> (<em>Analítica de Comercio Colombiano</em>) convierte series de la DIAN, DANE, TradeMap y UN Comtrade en proyecciones con margen de error visible (MAPE/WAPE) para pymes exportadoras de cacao y derivados, frutas, flores, confecciones y manufacturas seleccionadas (excluye minería y servicios).</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#demo" data-cta="hero_demo">Probar la demo en vivo</a>
       <a class="btn btn-ghost" href="#catalogo" data-cta="hero_catalogo">Ver servicios</a>
+      <a class="btn btn-ghost" href="#proyecto" data-cta="hero_proyecto">Resumen ejecutivo</a>
     </div>
     <div class="hero-stats">
       <div><strong>4</strong>fuentes oficiales</div>
-      <div><strong>±3,8 %</strong>MAPE de ejemplo</div>
+      <div><strong>±3,8 %</strong>MAPE ilustrativo</div>
+      <div><strong>16</strong>cuentas meta Año 1</div>
       <div><strong>5</strong>servicios</div>
     </div>
   </div>
@@ -43,8 +45,8 @@
 <section class="section" id="demo" data-section="demo"><div class="container">
   <div class="section-head">
     <h2>ANACO 360 Live Sandbox</h2>
-    <p>Cambia de partida arancelaria, de vista y mueve el simulador. La gráfica se recalcula al instante y muestra el cono de incertidumbre de la proyección.</p>
-    <p style="margin-top:.7rem"><span class="academic-note">Datos de ejemplo académicos</span></p>
+    <p>Cambia de partida arancelaria, de vista y mueve el simulador. La gráfica se recalcula al instante y muestra el cono de incertidumbre de la proyección sin garantizar resultados comerciales.</p>
+    <p style="margin-top:.7rem"><span class="academic-note">Datos ilustrativos de demostración · sin garantía de resultados comerciales</span></p>
   </div>
   <div class="demo" id="demo-root">
     <div class="glass demo-panel">
@@ -54,7 +56,7 @@
       <div class="chip-row" id="demo-vistas" style="margin-bottom:14px" role="tablist" aria-label="Vista">
         <button class="chip is-active" data-view="dem" type="button">Demanda</button>
         <button class="chip" data-view="fob" type="button">Precios FOB</button>
-        <button class="chip" data-view="mar" type="button">Escenarios de margen</button>
+        <button class="chip" data-view="mar" type="button">Escenarios de Margen</button>
       </div>
       <div class="chart-box" id="demo-chart"></div>
       <div class="kpis" id="demo-kpis"></div>
@@ -63,7 +65,7 @@
       <h3 style="margin-bottom:1rem">Simulador de costo y volumen</h3>
       <div class="field"><label for="sim-costo">Costo FOB propio: <b id="sim-costo-v"></b> USD/t</label><input type="range" id="sim-costo"></div>
       <div class="field"><label for="sim-vol">Volumen por embarque: <b id="sim-vol-v"></b> t</label><input type="range" id="sim-vol" min="5" max="200" step="5" value="40"></div>
-      <p class="muted" style="font-size:.88rem">El precio de mercado proyectado sale del promedio de los próximos 6 meses. Los escenarios aplican −8 %, 0 % y +8 % sobre ese precio. La banda ±3,8 % es el MAPE de ejemplo del modelo.</p>
+      <p class="muted" style="font-size:.88rem">El precio de mercado proyectado sale del promedio de los próximos 6 meses. Los escenarios aplican −8 %, 0 % y +8 % sobre ese precio. La banda ±3,8 % es el MAPE ilustrativo del modelo.</p>
       <div class="prism-stage" aria-hidden="true">
         <div class="prism-ring"></div>
         <div class="prism-float">
@@ -86,7 +88,10 @@
 </div></section>
 
 <section class="section" id="catalogo" data-section="catalogo"><div class="container">
-  <div class="section-head"><h2>Servicios ANACO</h2><p>Cinco formas de empezar: una plataforma, dos módulos y servicios con acompañamiento humano. Precios ficticios en pesos colombianos, sin IVA.</p></div>
+  <div class="section-head">
+    <h2>Servicios ANACO</h2>
+    <p>Cinco propuestas del proyecto empresarial: una plataforma SaaS B2B, módulos analíticos y estudios remotos con validación humana. Tarifas propuestas en pesos colombianos (COP), antes de IVA.</p>
+  </div>
   <div class="filters">
     <div class="chip-row" id="f-tipo" aria-label="Filtrar por tipo">
       <button class="chip is-active" data-tipo="Todos" type="button">Todos</button>
@@ -99,33 +104,186 @@
     </select>
   </div>
   <div class="grid-prod tilt-scene" id="catalogo-grid"></div>
+  <div class="scope-box">
+    <strong>Alcance y exclusiones del catálogo:</strong> los tiempos de entrega inician cuando el cliente entrega sus datos completos y validados. ANACO <strong>no presta</strong> representación aduanera, intermediación financiera ni certificaciones sanitarias, tributarias o aduaneras, y los pronósticos no garantizan resultados comerciales.
+  </div>
 </div></section>
 
 <section class="section" id="como-funciona" data-section="como_funciona"><div class="container">
-  <div class="section-head"><h2>Cómo funciona</h2><p>De la fuente oficial a la decisión, en cuatro pasos que puedes revisar uno por uno.</p></div>
+  <div class="section-head">
+    <h2>Ejes del proyecto y rigor metodológico</h2>
+    <p>Cuatro pilares que articulan el modelo SaaS B2B, la estadística verificable, la arquitectura cloud y el control integral de la organización.</p>
+  </div>
   <div class="bento tilt-scene">
-    <div class="glass cell b-4 tilt"><div class="step-n">1</div><h3>Recolectamos</h3><p>Descargamos series de comercio exterior y registramos fuente y fecha de cada dato.</p><div class="sources"><span class="tag">DIAN</span><span class="tag">DANE</span><span class="tag">TradeMap</span><span class="tag">UN Comtrade</span></div></div>
-    <div class="glass cell b-4 tilt"><div class="step-n">2</div><h3>Limpiamos y verificamos</h3><p>Cruzamos las fuentes, corregimos unidades y partidas, y dejamos constancia de lo que cambiamos.</p></div>
-    <div class="glass cell b-4 tilt"><div class="step-n">3</div><h3>Proyectamos</h3><p>Modelamos demanda y precios, y medimos el error con validación retrospectiva (MAPE/WAPE).</p></div>
-    <div class="glass cell b-12 tilt" style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap"><div class="step-n" style="margin:0">4</div><div style="flex:1;min-width:240px"><h3>Validamos con una persona</h3><p>Un analista revisa resultados y supuestos contigo antes de que los publiques o los uses para decidir.</p></div></div>
+    <div class="glass cell b-3 tilt"><div class="step-n">1</div><h3>Modelo SaaS B2B</h3><p>Suscripciones y estudios remotos para pymes exportadoras de bienes no tradicionales: cacao y derivados, frutas frescas/procesadas, flores, confecciones y manufacturas seleccionadas (excluye minería y servicios).</p></div>
+    <div class="glass cell b-3 tilt"><div class="step-n">2</div><h3>Rigor estadístico</h3><p>Ingesta de DANE, DIAN, TradeMap y UN Comtrade, validación temporal retrospectiva y margen de error visible (MAPE/WAPE) en cada serie.</p><div class="sources"><span class="tag">DIAN</span><span class="tag">DANE</span><span class="tag">TradeMap</span><span class="tag">UN Comtrade</span></div></div>
+    <div class="glass cell b-3 tilt"><div class="step-n">3</div><h3>Arquitectura cloud</h3><p>Monolito modular Django + trabajador Python en AWS Lightsail (<code>us-east-1</code>), costo base USD 153/mes, seguridad de datos y aprobación humana previa.</p></div>
+    <div class="glass cell b-3 tilt"><div class="step-n">4</div><h3>Control integral</h3><p>Presupuesto a 5 años, Responsabilidad Social Empresarial (RSE) alineada a la cadena de valor y Balanced Scorecard de 4 perspectivas.</p></div>
+    <div class="glass cell b-12 tilt" style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+      <div class="step-n" style="margin:0">⇄</div>
+      <div style="flex:1;min-width:260px">
+        <h3>Separación analítica estricta en tres capas</h3>
+        <p>ANACO separa explícitamente: <strong>(a) exportaciones históricas de Colombia</strong>, <strong>(b) importaciones del mercado destino</strong> y <strong>(c) ventas y costos propios del cliente</strong>, evitando confundir tendencias agregadas del país con la rentabilidad real de cada empresa.</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <section class="section" id="por-que" data-section="por_que"><div class="container">
-  <div class="section-head"><h2>¿Por qué ANACO?</h2><p>No prometemos certezas. Mostramos de dónde sale cada número y cuánto puede equivocarse.</p></div>
+  <div class="section-head">
+    <h2>Comparativa frente a referentes del mercado</h2>
+    <p>No prometemos certezas comerciales: mostramos fuente, fecha, margen de error y validación humana frente a alternativas existentes.</p>
+  </div>
   <div class="bento tilt-scene">
-    <div class="glass cell b-5 tilt"><h3>Cada dato tiene fuente y fecha</h3><p>Abres una cifra y ves quién la publicó y cuándo. Si una fuente cambia, el cambio queda registrado.</p><div class="sources"><span class="tag green">Verificable</span><span class="tag">DIAN</span><span class="tag">DANE</span><span class="tag">TradeMap</span><span class="tag">UN Comtrade</span></div></div>
-    <div class="glass cell b-7 tilt">
-      <h3>Comparación transparente</h3>
-      <table class="compare"><thead><tr><th></th><th>ANACO</th><th>Informe genérico</th></tr></thead><tbody>
-        <tr><th>Fuente y fecha por dato</th><td class="yes">Sí</td><td class="no">A veces</td></tr>
-        <tr><th>Margen de error visible</th><td class="yes">MAPE/WAPE en cada proyección</td><td class="no">No se informa</td></tr>
-        <tr><th>Revisión humana</th><td class="yes">Antes de publicar</td><td class="no">No incluida</td></tr>
-        <tr><th>Enfoque en exportaciones no tradicionales</th><td class="yes">Sí</td><td class="no">Cobertura general</td></tr>
-      </tbody></table>
+    <div class="glass cell b-12 tilt">
+      <h3>ANACO vs. Legiscomex, Trade Map / Export Potential Map y Panjiva</h3>
+      <div style="overflow-x:auto">
+        <table class="compare">
+          <thead>
+            <tr><th>Criterio analítico</th><th>ANACO S.A.S.</th><th>Legiscomex</th><th>Trade Map / Export Potential Map</th><th>Panjiva</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Fuente y fecha por dato</th><td class="yes">Sí (DIAN, DANE, TradeMap, UN Comtrade)</td><td class="no">Consultas aduaneras</td><td class="yes">Sí (estadística oficial)</td><td class="no">Manifiestos y registros comerciales</td></tr>
+            <tr><th>Margen de error visible (MAPE/WAPE)</th><td class="yes">Sí, en cada proyección</td><td class="no">No incluye proyección estadística</td><td class="no">Potencial estático sin MAPE</td><td class="no">Sin pronóstico con error acotado</td></tr>
+            <tr><th>Cruce con costos y márgenes propios</th><td class="yes">Sí (separación país / destino / empresa)</td><td class="no">No integrado</td><td class="no">No integrado</td><td class="no">No integrado</td></tr>
+            <tr><th>Revisión humana y acompañamiento</th><td class="yes">Antes de publicar y en sesiones</td><td class="no">Soporte de uso general</td><td class="no">Autogestión sin analista</td><td class="no">Autogestión corporativa</td></tr>
+            <tr><th>Enfoque pymes no tradicionales Colombia</th><td class="yes">Sí, diseño a medida</td><td class="no">General multisectorial</td><td class="no">Cobertura global genérica</td><td class="no">Orientado a grandes corporaciones</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="glass cell b-6 tilt"><h3>Cono de incertidumbre</h3><p>La proyección se dibuja con una banda que se ensancha con el tiempo, porque predecir seis meses adelante es más difícil que predecir uno.</p></div>
-    <div class="glass cell b-6 tilt"><h3>Acompañamiento humano</h3><p>Hablamos contigo para interpretar los resultados y decidir qué hacer con ellos.</p></div>
+    <div class="glass cell b-6 tilt"><h3>Cono de incertidumbre visible</h3><p>La proyección se dibuja con una banda que se ensancha con el horizonte temporal, haciendo explícito que proyectar a seis meses conlleva mayor incertidumbre que a un mes.</p></div>
+    <div class="glass cell b-6 tilt"><h3>Acompañamiento humano</h3><p>Un analista revisa supuestos, unidades y escenarios contigo antes de usar cualquier cifra para tomar decisiones operativas o comerciales.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="proyecto" data-section="proyecto_ejecutivo"><div class="container">
+  <div class="section-head">
+    <h2>Presentación ejecutiva del proyecto empresarial</h2>
+    <p>Síntesis interactiva de metas SMART, viabilidad financiera a 5 años, estrategias, cadena de valor, RSE y Balanced Scorecard (Ibagué, diciembre de 2026).</p>
+  </div>
+
+  <div class="exec-tabs" id="exec-tabs" role="tablist" aria-label="Bloques del proyecto empresarial">
+    <button class="chip is-active" type="button" role="tab" aria-selected="true" data-tab="smart">Metas SMART Año 1</button>
+    <button class="chip" type="button" role="tab" aria-selected="false" data-tab="finanzas">Viabilidad y supuestos (5 años)</button>
+    <button class="chip" type="button" role="tab" aria-selected="false" data-tab="estrategia">Estrategias, embudo y Porter</button>
+    <button class="chip" type="button" role="tab" aria-selected="false" data-tab="rse-bsc">RSE y Balanced Scorecard</button>
+  </div>
+
+  <!-- Tab 1: Metas SMART Año 1 -->
+  <div class="exec-panel" id="tab-smart" role="tabpanel">
+    <div class="bento tilt-scene">
+      <div class="glass cell b-4 tilt"><span class="tag">Mes 2</span><h3 style="margin-top:.6rem">20 entrevistas de descubrimiento</h3><p>Validación directa con empresas exportadoras no tradicionales sobre brechas de datos, precios FOB y planeación.</p></div>
+      <div class="glass cell b-4 tilt"><span class="tag">Mes 6</span><h3 style="margin-top:.6rem">MVP con 15 series</h3><p>Plataforma funcional operando con 15 series priorizadas en AWS Lightsail. Meses 1 a 6 sin cobro comercial.</p></div>
+      <div class="glass cell b-4 tilt"><span class="tag green">Mes 8</span><h3 style="margin-top:.6rem">Mejora WAPE ≥ 10 %</h3><p>Desempeño superior en al menos 9 de 15 series frente al modelo de referencia mediante validación temporal.</p></div>
+      <div class="glass cell b-6 tilt"><span class="tag green">Mes 9</span><h3 style="margin-top:.6rem">5 empresas validando escenarios</h3><p>Cinco empresas piloteando 3 escenarios de margen (pesimista, base, optimista) cruzados con sus costos propios.</p></div>
+      <div class="glass cell b-6 tilt"><span class="tag green">Mes 12</span><h3 style="margin-top:.6rem">16 cuentas pagadas activas</h3><p>Inicio de facturación desde el Mes 7 hasta alcanzar 16 cuentas pagadas al cierre del primer año.</p></div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Viabilidad financiera y supuestos -->
+  <div class="exec-panel" id="tab-finanzas" role="tabpanel" hidden>
+    <div class="kpi-exec-row">
+      <div class="kpi-exec"><small>Ingresos presupuestados Año 1</small><strong>$55.400.000 COP</strong></div>
+      <div class="kpi-exec"><small>Gastos presupuestados Año 1</small><strong>$335.107.440 COP</strong></div>
+      <div class="kpi-exec neg"><small>Utilidad proyectada Año 1</small><strong>−$279.707.440 COP</strong></div>
+    </div>
+    <div class="bento">
+      <div class="glass cell b-6">
+        <h3>Trayectoria financiera a 5 años</h3>
+        <ul class="exec-list">
+          <li><b>Cobro gradual:</b> meses 1–6 sin cobro; inicio de facturación comercial desde el Mes 7.</li>
+          <li><b>Punto de equilibrio operativo:</b> proyectado en el <strong>Año 3</strong> (~32 a 33,6 cuentas con ingreso promedio de $825.000/cuenta).</li>
+          <li><b>Necesidad de financiación:</b> punto más bajo de caja acumulada al cierre del <strong>Año 2</strong>; cierre acumulado de <strong>−$42,9M</strong> al finalizar el Año 5.</li>
+          <li><b>Escalamiento de ingresos:</b> proyección a 5 años hasta <strong>$664,2M</strong> en ingresos anuales.</li>
+        </ul>
+      </div>
+      <div class="glass cell b-6">
+        <h3>3 supuestos sensibles y 2 decisiones abiertas</h3>
+        <ul class="exec-list">
+          <li><b>Supuesto 1 · Ajuste salarial 2027:</b> impacto directo sobre nómina técnica y comercial.</li>
+          <li><b>Supuesto 2 · Velocidad de captación:</b> trayectoria de crecimiento de 16 a 55 cuentas activas.</li>
+          <li><b>Supuesto 3 · Capacidad operativa:</b> equipo de 4 personas hasta el Año 3; incorporación del 5.º cargo desde el Año 4.</li>
+          <li><b>Decisión abierta A · Pasarela y moneda:</b> definición COP/PayPal (comisión del 3 % ya reservada en presupuesto).</li>
+          <li><b>Decisión abierta B · Revisión jurídica:</b> términos de devoluciones y cumplimiento de tratamiento de datos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Estrategias, embudo y Cadena de Valor -->
+  <div class="exec-panel" id="tab-estrategia" role="tabpanel" hidden>
+    <div class="bento">
+      <div class="glass cell b-6">
+        <h3>6 estrategias encadenadas</h3>
+        <ul class="exec-list">
+          <li><b>1. Descubrimiento y foco sectorial:</b> entrevistas en sectores no tradicionales priorizados (sin minería ni servicios).</li>
+          <li><b>2. Construcción de MVP verificable:</b> 15 series con trazabilidad DIAN/DANE/TradeMap/UN Comtrade.</li>
+          <li><b>3. Validación estadística visible:</b> mejora WAPE ≥ 10 % en 9/15 series y reporte transparente del error.</li>
+          <li><b>4. Pilotos con costos propios:</b> 5 empresas evaluando 3 escenarios de margen antes de la etapa comercial.</li>
+          <li><b>5. Embudo B2B consultivo:</b> activación de cobro desde el Mes 7 hacia 16 cuentas pagadas en Año 1.</li>
+          <li><b>6. Retención y control a 5 años:</b> acompañamiento humano, RSE y equilibrio operativo en Año 3.</li>
+        </ul>
+      </div>
+      <div class="glass cell b-6">
+        <h3>Embudo de marketing digital (Año 1)</h3>
+        <p>Conversión estructurada desde prospección académica y digital hacia cuentas recurrentes:</p>
+        <div class="funnel">
+          <div class="funnel-step"><strong>120</strong><span>Contactos cualificados</span></div>
+          <div class="funnel-step"><strong>13 %</strong><span>Tasa de conversión</span></div>
+          <div class="funnel-step end"><strong>16</strong><span>Cuentas pagadas (Mes 12)</span></div>
+        </div>
+        <h3 style="margin-top:1.3rem">Cadena de valor de Porter (servicios digitales)</h3>
+        <div class="porter">
+          <div class="porter-row"><b>Actividades primarias</b><p>Ingesta oficial automatizada → Modelado y medición MAPE/WAPE → Revisión humana → Venta consultiva B2B → Acompañamiento y soporte funcional.</p></div>
+          <div class="porter-row"><b>Actividades de soporte</b><p>Infraestructura AWS Lightsail (<code>us-east-1</code>, Django + Python) · Equipo de 4 cofundadores (5.º cargo Año 4) · Control financiero/jurídico · RSE.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 4: RSE y Balanced Scorecard -->
+  <div class="exec-panel" id="tab-rse-bsc" role="tabpanel" hidden>
+    <div class="glass cell" style="margin-bottom:18px">
+      <h3>Responsabilidad Social Empresarial (RSE) alineada a la cadena de valor</h3>
+      <div class="sources" style="margin-bottom:.8rem">
+        <span class="tag green">Ley 1581 de 2012 · Datos personales</span>
+        <span class="tag green">Ley 1672 de 2013 · Gestión RAEE</span>
+        <span class="tag">4 talleres gratuitos a pequeños productores</span>
+        <span class="tag">2 cupos piloto sin costo</span>
+        <span class="tag">Charlas Universidad del Tolima</span>
+      </div>
+      <p>La RSE se integra en toda la operación: cumplimiento estricto de protección de datos personales (Ley 1581 de 2012), disposición responsable de equipos electrónicos RAEE (Ley 1672 de 2013), transferencia de conocimiento mediante 4 talleres gratuitos a pequeños productores, 2 cupos piloto sin costo y charlas abiertas en la Universidad del Tolima.</p>
+    </div>
+
+    <div class="glass cell">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
+        <h3>Balanced Scorecard (4 perspectivas)</h3>
+        <div class="sem-legend">
+          <span><i class="dot-g"></i> Verde: en meta</span>
+          <span><i class="dot-a"></i> Amarillo: seguimiento</span>
+          <span><i class="dot-r"></i> Rojo: alerta / acción</span>
+        </div>
+      </div>
+      <div class="bsc-grid">
+        <div class="bsc-card">
+          <div class="bsc-head"><h4>1. Perspectiva Financiera</h4><span class="semaforo"><i class="dot-g"></i><i class="dot-a"></i><i class="dot-r"></i> Control</span></div>
+          <p class="muted" style="font-size:.88rem">Ingresos Año 1 ($55,4M), control de gastos ($335,1M), equilibrio operativo en Año 3 (~32–33,6 cuentas) y proyección de caja hasta Año 5.</p>
+        </div>
+        <div class="bsc-card">
+          <div class="bsc-head"><h4>2. Perspectiva Clientes</h4><span class="semaforo"><i class="dot-g"></i><i class="dot-a"></i><i class="dot-r"></i> Meta B2B</span></div>
+          <p class="muted" style="font-size:.88rem">120 contactos cualificados, 13 % de conversión, 5 empresas validando 3 escenarios con costos propios y 16 cuentas pagadas al Mes 12.</p>
+        </div>
+        <div class="bsc-card">
+          <div class="bsc-head"><h4>3. Procesos Internos</h4><span class="semaforo"><i class="dot-g"></i><i class="dot-a"></i><i class="dot-r"></i> Calidad</span></div>
+          <p class="muted" style="font-size:.88rem">MVP de 15 series (Mes 6), mejora WAPE ≥ 10 % en 9/15 series (Mes 8), aprobación humana y estabilidad de plataforma en AWS Lightsail.</p>
+        </div>
+        <div class="bsc-card">
+          <div class="bsc-head"><h4>4. Aprendizaje y Crecimiento</h4><span class="semaforo"><i class="dot-g"></i><i class="dot-a"></i><i class="dot-r"></i> Talento</span></div>
+          <p class="muted" style="font-size:.88rem">20 entrevistas iniciales, capacitación continua del equipo fundador (4 personas hasta Año 3; 5.º cargo en Año 4) y talleres/charlas UT.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -150,32 +308,32 @@
 </div></section>
 
 <section class="section" id="resenas" data-section="resenas"><div class="container">
-  <div class="section-head"><h2>Reseñas y escenarios de prueba</h2><p>Casos inventados para practicar el análisis. No son clientes reales ni resultados garantizados.</p></div>
+  <div class="section-head"><h2>Reseñas y escenarios de prueba</h2><p>Casos ilustrativos de sectores no tradicionales para practicar la lectura de escenarios. No representan clientes reales ni resultados garantizados.</p></div>
   <div class="reviews tilt-scene">
-    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Con la proyección de cacao entendimos que el precio podía bajar y negociamos el contrato con otro plazo.”</p><strong>Cacao Sierra Verde (ficticia)</strong><small class="muted">Escenario ilustrativo · cacao y derivados</small></article>
-    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“El cono de incertidumbre nos ayudó a explicarle a la junta por qué no hay un único número correcto.”</p><strong>Frutas del Alto Magdalena (ficticia)</strong><small class="muted">Simulación académica · frutas frescas</small></article>
-    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Comparar nuestro costo con el precio proyectado nos mostró en qué referencias estábamos perdiendo margen.”</p><strong>Textiles Andinos Pro (ficticia)</strong><small class="muted">Escenario ilustrativo · confecciones</small></article>
-    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“La sesión de acompañamiento fue lo más útil: nos corrigieron un supuesto de volumen antes de decidir.”</p><strong>Manufacturas del Cauca (ficticia)</strong><small class="muted">Simulación académica · manufacturas</small></article>
+    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Con la proyección de cacao entendimos que el precio podía bajar y negociamos el contrato con otro plazo.”</p><strong>Cacao Sierra Verde · Caso ilustrativo</strong><small class="muted">Simulación académica · cacao y derivados</small></article>
+    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“El cono de incertidumbre nos ayudó a explicarle a la junta por qué no hay un único número correcto.”</p><strong>Frutas del Alto Magdalena · Caso ilustrativo</strong><small class="muted">Escenario ilustrativo · frutas frescas y procesadas</small></article>
+    <article class="glass review tilt"><span class="tag amber">Simulación académica</span><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Comparar nuestro costo con el precio proyectado nos mostró en qué referencias estábamos perdiendo margen.”</p><strong>Textiles Andinos Pro · Caso ilustrativo</strong><small class="muted">Simulación académica · confecciones</small></article>
+    <article class="glass review tilt"><span class="tag amber">Escenario ilustrativo</span><div class="stars" aria-label="4 de 5">★★★★☆</div><p>“La sesión de acompañamiento fue lo más útil: nos corrigieron un supuesto de volumen antes de decidir.”</p><strong>Manufacturas del Cauca · Caso ilustrativo</strong><small class="muted">Escenario ilustrativo · manufacturas seleccionadas</small></article>
   </div>
 </div></section>
 
 <section class="section" id="equipo" data-section="equipo"><div class="container">
-  <div class="section-head"><h2>Equipo fundador</h2><p>Cuatro cofundadores con perfiles complementarios en tecnología, datos, comercio exterior y gestión comercial.</p></div>
+  <div class="section-head"><h2>Directivos y equipo fundador</h2><p>Cuatro co-fundadores con responsabilidades complementarias en arquitectura cloud, modelado predictivo, comercio exterior y dirección comercial.</p></div>
   <div class="team tilt-scene">
-    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">AC</div><h3>Andrés Felipe Cujiño Quiñones</h3><span class="role">Cofundador · Liderazgo técnico</span><p>Arquitectura cloud de la plataforma y de la ingesta de datos.</p></div></article>
-    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">MM</div><h3>Miguel Mania Alvarez</h3><span class="role">Cofundador · Analista de datos</span><p>Modelado predictivo y medición del error de cada proyección.</p></div></article>
-    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DQ</div><h3>Diego Fernando Quiñonez Pérez</h3><span class="role">Cofundador · Comercio exterior</span><p>Partidas arancelarias, requisitos de acceso y lectura de mercados.</p></div></article>
-    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DV</div><h3>David Alejandro Vaquiro García</h3><span class="role">Cofundador · Dirección comercial</span><p>Relación con clientes y soporte funcional de la plataforma.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">AC</div><h3>Andrés Felipe Cujiño Quiñones</h3><span class="role">Co-fundador &amp; Liderazgo Técnico / Arquitectura Cloud</span><p>Monolito modular Django, trabajador Python en AWS Lightsail (<code>us-east-1</code>), seguridad e ingesta automatizada.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">MM</div><h3>Miguel Mania Álvarez</h3><span class="role">Co-fundador &amp; Analista de Datos / Modelado Predictivo</span><p>Series de tiempo, validación temporal retrospectiva y medición del error MAPE/WAPE.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DQ</div><h3>Diego Fernando Quiñonez Pérez</h3><span class="role">Co-fundador &amp; Especialista en Comercio Exterior</span><p>Partidas arancelarias, análisis de mercados destino y separación entre flujos país y empresa.</p></div></article>
+    <article class="glass member tilt"><div class="tilt-in"><div class="avatar">DV</div><h3>David Alejandro Vaquiro García</h3><span class="role">Co-fundador &amp; Dirección Comercial / Soporte Funcional</span><p>Relación con pymes exportadoras, embudo B2B consultivo y acompañamiento funcional.</p></div></article>
   </div>
 </div></section>
 
 <section class="section" id="contacto" data-section="contacto"><div class="container">
-  <div class="section-head"><h2>Contacto y solicitud de orientación</h2><p>Formulario de práctica: lo que escribas no se guarda ni se envía. Usa datos ficticios.</p></div>
+  <div class="section-head"><h2>Contacto y solicitud de orientación</h2><p>Formulario de demostración académica: lo que escribas no se guarda ni se envía. Usa datos ilustrativos de demostración.</p></div>
   <div class="contact">
     <form class="glass" id="form-contacto" novalidate>
       <div class="form-grid">
-        <div class="field"><label for="c-nombre">Nombre o empresa (ficticio)</label><input class="input" id="c-nombre" required autocomplete="off"></div>
-        <div class="field"><label for="c-canal">Correo o canal de referencia (ficticio)</label><input class="input" id="c-canal" required autocomplete="off" placeholder="ejemplo@correo-ficticio.test"></div>
+        <div class="field"><label for="c-nombre">Nombre o empresa (simulación académica)</label><input class="input" id="c-nombre" required autocomplete="off"></div>
+        <div class="field"><label for="c-canal">Correo o canal de referencia (simulación académica)</label><input class="input" id="c-canal" required autocomplete="off" placeholder="ejemplo@correo-demo.test"></div>
         <div class="field full"><label for="c-servicio">Servicio de interés</label><select class="select" id="c-servicio" required></select></div>
         <div class="field full"><label for="c-mensaje">Mensaje</label><textarea class="textarea" id="c-mensaje" required></textarea></div>
       </div>
@@ -187,9 +345,9 @@
       <h3>Datos de referencia del proyecto</h3>
       <ul>
         <li><b>Operación</b>Remota, 100 % en línea</li>
-        <li><b>Horario</b>Lunes a viernes, 8:00 a. m. a 5:00 p. m. (hora de Colombia)</li>
-        <li><b>Ubicación de referencia</b>Ibagué, Tolima · Universidad del Tolima</li>
-        <li><b>Naturaleza</b>Proyecto académico para un laboratorio de Google Analytics 4. ANACO S.A.S. es una empresa ficticia.</li>
+        <li><b>Horario</b>Lunes a viernes, 8:00 a. m. a 5:00 p. m. (hora hábil colombiana)</li>
+        <li><b>Ubicación de referencia</b>Ibagué, Tolima · Universidad del Tolima (diciembre de 2026)</li>
+        <li><b>Naturaleza</b>Simulación académica del proyecto empresarial para laboratorio de Google Analytics 4. Sin cobros reales, sin almacenamiento de datos personales y sin garantía de resultados comerciales.</li>
       </ul>
     </div>
   </div>
@@ -197,8 +355,8 @@
 </main>
 
 <footer class="footer"><div class="container">
-  <div><strong style="color:var(--text)">ANACO S.A.S.</strong> · Analítica de Comercio Colombiano<br>Sitio académico ficticio. Sin pagos reales, sin base de datos y sin datos personales.</div>
-  <div>Universidad del Tolima · Ibagué, Colombia<br>Datos de ejemplo académicos</div>
+  <div><strong style="color:var(--text)">ANACO S.A.S.</strong> · Analítica de Comercio Colombiano<br>Simulación académica del proyecto empresarial · Universidad del Tolima. Servicios, tarifas, proyecciones y pagos de prueba; sin cobros reales, sin almacenamiento de datos personales y sin garantía de resultados comerciales.</div>
+  <div>Universidad del Tolima · Ibagué, Tolima · Dic. 2026<br>Datos ilustrativos de demostración</div>
 </div></footer>
 
 <script src="js/config.js"></script>

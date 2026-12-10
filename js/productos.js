@@ -1,4 +1,4 @@
-/* ANACO · Catálogo de servicios (datos ficticios) y utilidades compartidas */
+/* ANACO · Catálogo de servicios (propuesta del proyecto empresarial) y utilidades compartidas */
 window.ANACO = window.ANACO || {};
 ANACO.MONEDA = "COP";
 ANACO.fmt = function (n) {

@@ -15,7 +15,7 @@
     '<div class="crumbs"><a href="index.html">Inicio</a> / <a href="index.html#catalogo">Servicios</a> / ' + p.nombre + "</div>" +
     '<span class="tag ' + (p.tipo === "SaaS" ? "green" : "") + '">' + p.categoria + "</span><h1 style=\"margin-top:.6rem\">" + p.nombre + '</h1><p class="muted" style="max-width:720px">' + p.resumen + "</p>" +
     '<div class="detail"><div class="glass panel"><h3>Alcance</h3><ul>' + li(p.alcance) + "</ul><h3>Entregables</h3><ul>" + li(p.entregables) + "</ul><h3>Perfil ideal</h3><p class=\"muted\">" + p.perfil + "</p></div>" +
-    '<aside class="glass panel"><div class="price">' + ANACO.fmt(p.precio) + " <small>" + p.unidad + '</small></div><p class="muted" style="font-size:.85rem">Precio ficticio, antes de IVA.</p>' +
+    '<aside class="glass panel"><div class="price">' + ANACO.fmt(p.precio) + " <small>" + p.unidad + '</small></div><p class="muted" style="font-size:.85rem">Tarifa propuesta del proyecto empresarial, antes de IVA (simulación académica). Los plazos inician al recibir datos completos y validados.</p>' +
     '<div class="spec"><div><small>Plazo</small>' + p.plazo + "</div><div><small>Modalidad</small>" + p.modalidad + "</div></div>" +
     '<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem"><span class="muted">Cantidad</span><div class="qty"><button type="button" id="menos" aria-label="Menos">−</button><span id="q">1</span><button type="button" id="mas" aria-label="Más">+</button></div></div>' +
     '<button class="btn btn-primary" id="add" type="button" style="width:100%">Agregar al carrito</button>' +

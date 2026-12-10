@@ -44,20 +44,20 @@
       var o = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Gráfica de ' + (key === "dem" ? "demanda" : "precio FOB") + ' con cono de incertidumbre MAPE ±3,8 %">';
       var g; for (g = 0; g <= 4; g++) {
         var gv = mn + (mx - mn) * g / 4, gy = y(gv);
-        o += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + gy + '" y2="' + gy + '" stroke="rgba(168,189,210,.20)"/><text x="' + (m.l - 8) + '" y="' + (gy + 4) + '" fill="#A8BDD2" font-size="11" text-anchor="end">' + nf(gv) + "</text>";
+        o += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + gy + '" y2="' + gy + '" stroke="rgba(148,168,190,.18)"/><text x="' + (m.l - 8) + '" y="' + (gy + 4) + '" fill="#94A8BE" font-size="11" text-anchor="end">' + nf(gv) + "</text>";
       }
-      var i; for (i = 0; i < HN + FN; i += 3) o += '<text x="' + x(i) + '" y="' + (Hh - 8) + '" fill="#A8BDD2" font-size="11" text-anchor="middle">' + MESES[i % 12] + "</text>";
+      var i; for (i = 0; i < HN + FN; i += 3) o += '<text x="' + x(i) + '" y="' + (Hh - 8) + '" fill="#94A8BE" font-size="11" text-anchor="middle">' + MESES[i % 12] + "</text>";
       var cone = fc.map(function (v, j) { return [HN - 1 + j, up[j]]; }), back = fc.map(function (v, j) { return [HN - 1 + j, lo[j]]; }).reverse();
       var poly = cone.concat(back).map(function (p) { return x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" ");
       o += '<polygon class="fade" points="' + poly + '" fill="rgba(0,140,158,.30)" stroke="rgba(53,211,230,.58)" stroke-width="1"/>';
-      o += '<line x1="' + x(HN - 1) + '" x2="' + x(HN - 1) + '" y1="' + m.t + '" y2="' + (Hh - m.b) + '" stroke="#A8BDD2" stroke-dasharray="3 4"/><text x="' + (x(HN - 1) + 6) + '" y="' + (m.t + 12) + '" fill="#A8BDD2" font-size="11">Hoy</text>';
+      o += '<line x1="' + x(HN - 1) + '" x2="' + x(HN - 1) + '" y1="' + m.t + '" y2="' + (Hh - m.b) + '" stroke="#94A8BE" stroke-dasharray="3 4"/><text x="' + (x(HN - 1) + 6) + '" y="' + (m.t + 12) + '" fill="#94A8BE" font-size="11">Hoy</text>';
       o += '<path class="draw" pathLength="1" d="' + path(s.slice(0, HN).map(function (v, i) { return [i, v]; }), x, y) + '" fill="none" stroke="#F4F8FB" stroke-width="2.4"/>';
       o += '<path class="fade" d="' + path(fc.map(function (v, j) { return [HN - 1 + j, v]; }), x, y) + '" fill="none" stroke="#2DE29A" stroke-width="2.6" stroke-dasharray="6 5"/>';
       if (st.view === "fob") {
         o += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(st.costo) + '" y2="' + y(st.costo) + '" stroke="#F5B942" stroke-width="1.6" stroke-dasharray="2 4"/><text x="' + (m.l + 6) + '" y="' + (y(st.costo) - 6) + '" fill="#F5B942" font-size="11">Tu costo FOB: ' + nf(st.costo) + " USD/t</text>";
       }
       o += '<text x="' + (W - m.r - 4) + '" y="' + (m.t + 12) + '" fill="#35D3E6" font-size="12" text-anchor="end">Cono de incertidumbre · MAPE ±3,8 %</text>';
-      o += '<text x="' + (m.l) + '" y="' + (m.t + 12) + '" fill="#A8BDD2" font-size="11">' + (key === "dem" ? "Demanda (t/mes)" : "Precio FOB (USD/t)") + " · datos de ejemplo académicos</text></svg>";
+      o += '<text x="' + (m.l) + '" y="' + (m.t + 12) + '" fill="#94A8BE" font-size="11">' + (key === "dem" ? "Demanda (t/mes)" : "Precio FOB (USD/t)") + " · Datos ilustrativos de demostración</text></svg>";
       return o;
     }
     function scen() {
@@ -68,15 +68,15 @@
       var W = 640, Hh = 300, m = { t: 30, b: 44, l: 20, r: 20 }, d = scen();
       var mn = Math.min(0, Math.min.apply(null, d.map(function (e) { return e.m; })) - 2), mx = Math.max(5, Math.max.apply(null, d.map(function (e) { return e.m; })) + 4);
       var y = function (v) { return m.t + (Hh - m.t - m.b) * (1 - (v - mn) / (mx - mn)); };
-      var o = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Margen bruto por escenario"><line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#A8BDD2"/>';
+      var o = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Margen bruto por escenario"><line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#94A8BE"/>';
       d.forEach(function (e, i) {
         var bw = 110, bx = 70 + i * 190, y0 = y(0), y1 = y(e.m), top = Math.min(y0, y1), h = Math.abs(y1 - y0);
         var col = e.m >= 0 ? (i === 1 ? "#008C9E" : "#00A86B") : "#FF7A7A";
         o += '<rect class="grow" x="' + bx + '" y="' + top + '" width="' + bw + '" height="' + Math.max(h, 1) + '" rx="8" fill="' + col + '" style="transform-origin:' + (e.m >= 0 ? "bottom" : "top") + '"/>';
         o += '<text x="' + (bx + bw / 2) + '" y="' + (e.m >= 0 ? top - 8 : top + h + 16) + '" fill="#F4F8FB" font-size="14" font-weight="700" text-anchor="middle">' + nf(e.m, 1) + " %</text>";
-        o += '<text x="' + (bx + bw / 2) + '" y="' + (Hh - 16) + '" fill="#A8BDD2" font-size="12" text-anchor="middle">' + e.l + "</text>";
+        o += '<text x="' + (bx + bw / 2) + '" y="' + (Hh - 16) + '" fill="#94A8BE" font-size="12" text-anchor="middle">' + e.l + "</text>";
       });
-      return o + '<text x="' + m.l + '" y="16" fill="#A8BDD2" font-size="11">Margen bruto % sobre precio proyectado · datos de ejemplo académicos</text></svg>';
+      return o + '<text x="' + m.l + '" y="16" fill="#94A8BE" font-size="11">Margen bruto % sobre precio proyectado · Datos ilustrativos de demostración</text></svg>';
     }
     function kpis() {
       var pr = avgFob(), ing = pr * st.vol, mar = ing - st.costo * st.vol, pct = pr ? mar / ing * 100 : 0;
@@ -189,28 +189,28 @@
         ctx.strokeStyle = "#2de29a"; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath();
         for (i = 0; i <= steps; i++) { i ? ctx.lineTo(X(12 + i), Y(f(12 + i))) : ctx.moveTo(X(12 + i), Y(f(12 + i))); } ctx.stroke(); ctx.setLineDash([]);
       }
-      ctx.fillStyle = "#A8BDD2"; ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillText("Observado", L, 70); ctx.fillStyle = "#2DE29A"; ctx.fillText("Proyección", X(12) + 10, 70);
+      ctx.fillStyle = "#94A8BE"; ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillText("Observado", L, 70); ctx.fillStyle = "#2DE29A"; ctx.fillText("Proyección", X(12) + 10, 70);
       if (p > 0.8) { ctx.fillStyle = "#35D3E6"; ctx.fillText("MAPE ±3,8 %", R - 130, 70); }
     }
     function scene1(p) {
       var g = Math.min(1, p / 0.5), g2 = Math.max(0, Math.min(1, (p - 0.35) / 0.5)), base = H - 150, i;
-      ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillStyle = "#A8BDD2"; ctx.fillText("Exportaciones del país", 80, 80); ctx.fillText("Tu empresa", W / 2 + 60, 80);
+      ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillStyle = "#94A8BE"; ctx.fillText("Exportaciones del país", 80, 80); ctx.fillText("Tu empresa", W / 2 + 60, 80);
       var nat = [0.45, 0.55, 0.7, 0.85], ven = [0.4, 0.46, 0.5, 0.52], cos = [0.3, 0.37, 0.45, 0.5];
       for (i = 0; i < 4; i++) {
         ctx.fillStyle = "#008C9E"; var h = nat[i] * 260 * g; ctx.fillRect(90 + i * 100, base - h, 60, h);
         ctx.fillStyle = "#00A86B"; h = ven[i] * 260 * g2; ctx.fillRect(W / 2 + 60 + i * 100 - 0, base - h, 34, h);
         ctx.fillStyle = "#F5B942"; h = cos[i] * 260 * g2; ctx.fillRect(W / 2 + 98 + i * 100, base - h, 34, h);
       }
-      ctx.fillStyle = "#A8BDD2"; ctx.font = "14px 'Segoe UI',sans-serif"; ctx.fillText("Verde: ventas · Ámbar: costos", W / 2 + 60, base + 30);
+      ctx.fillStyle = "#94A8BE"; ctx.font = "14px 'Segoe UI',sans-serif"; ctx.fillText("Verde: ventas · Ámbar: costos", W / 2 + 60, base + 30);
     }
     function scene2(p) {
       var items = ["Fuente oficial con fecha", "Partida arancelaria correcta", "Unidades consistentes", "Sin meses faltantes", "Dos fuentes cruzadas", "Revisión humana"], i;
       ctx.font = "600 26px 'Segoe UI',sans-serif";
       for (i = 0; i < items.length; i++) {
         var on = p > (i + 0.4) / 6.2, y = 120 + i * 52;
-        ctx.strokeStyle = on ? "#2DE29A" : "#A8BDD2"; ctx.lineWidth = 2.5; ctx.strokeRect(100, y - 24, 32, 32);
+        ctx.strokeStyle = on ? "#2DE29A" : "#94A8BE"; ctx.lineWidth = 2.5; ctx.strokeRect(100, y - 24, 32, 32);
         if (on) { ctx.beginPath(); ctx.moveTo(106, y - 8); ctx.lineTo(115, y + 1); ctx.lineTo(127, y - 17); ctx.stroke(); }
-        ctx.fillStyle = on ? "#F4F8FB" : "#A8BDD2"; ctx.fillText(items[i], 156, y);
+        ctx.fillStyle = on ? "#F4F8FB" : "#94A8BE"; ctx.fillText(items[i], 156, y);
       }
     }
     function draw() {
@@ -225,7 +225,7 @@
       var ls = wrap(cap, W - 120), by = H - 40 - (ls.length - 1) * 32;
       ctx.fillStyle = "rgba(5,14,26,.82)"; ctx.fillRect(40, by - 34, W - 80, ls.length * 32 + 22);
       ctx.fillStyle = "#F4F8FB"; ls.forEach(function (l, i) { ctx.fillText(l, 60, by + i * 32); });
-      ctx.fillStyle = "rgba(168,189,210,.78)"; ctx.font = "13px 'Segoe UI',sans-serif"; ctx.fillText("Cápsula ilustrativa · datos de ejemplo académicos", W - 340, 44);
+      ctx.fillStyle = "rgba(148,168,190,.78)"; ctx.font = "13px 'Segoe UI',sans-serif"; ctx.fillText("Cápsula ilustrativa · datos de demostración", W - 310, 44);
       if (!playing) {
         ctx.fillStyle = "rgba(5,14,26,.45)"; ctx.fillRect(0, 0, W, H - 150);
         ctx.fillStyle = "#00A86B"; ctx.beginPath(); ctx.arc(W / 2, (H - 150) / 2, 44, 0, 7); ctx.fill();
@@ -276,7 +276,25 @@
     });
   })();
 
-  /* ============ 5. VISTA DE SECCIONES (una vez por sección) ============ */
+  /* ============ 5. PESTAÑAS EJECUTIVAS DEL PROYECTO ============ */
+  (function execTabs() {
+    var tabs = $("#exec-tabs"); if (!tabs) return;
+    tabs.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tab]"); if (!btn) return;
+      var targetId = "tab-" + btn.dataset.tab;
+      tabs.querySelectorAll("[data-tab]").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".exec-panel").forEach(function (p) {
+        p.hidden = p.id !== targetId;
+      });
+      ANACO.track("select_content", { content_type: "proyecto_tab", content_id: btn.dataset.tab });
+    });
+  })();
+
+  /* ============ 6. VISTA DE SECCIONES (una vez por sección) ============ */
   (function secciones() {
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (es) {

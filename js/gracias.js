@@ -8,8 +8,8 @@
   }
   var t = pedido.totales, it = pedido.items.map(function (r) { return { p: ANACO.getProducto(r.id), qty: r.qty }; }).filter(function (i) { return i.p; });
   var metodos = { tarjeta_simulada: "Tarjeta (simulada)", pse_simulado: "PSE (simulado)", transferencia_simulada: "Transferencia (simulada)" };
-  root.innerHTML = '<div class="ok-mark" aria-hidden="true">✓</div><h1>¡Gracias! Tu pedido simulado quedó confirmado</h1><p class="muted">No se hizo ningún cobro. Esta es una factura ficticia del laboratorio.</p>' +
-    '<div class="glass invoice"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem"><div><strong>ANACO S.A.S. (ficticia)</strong><br><small class="muted">Factura simulada · Pedido ' + pedido.id + '</small></div><div><small class="muted">Fecha: ' + new Date(pedido.fecha).toLocaleString("es-CO") + "<br>Pago: " + (metodos[pedido.metodo] || "Simulado") + "</small></div></div>" +
+  root.innerHTML = '<div class="ok-mark" aria-hidden="true">✓</div><h1>¡Gracias! Tu pedido de prueba académica quedó confirmado</h1><p class="muted">No se procesó ningún cobro real. Este es un comprobante ilustrativo de demostración del laboratorio.</p>' +
+    '<div class="glass invoice"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem"><div><strong>ANACO S.A.S. (propuesta del proyecto empresarial)</strong><br><small class="muted">Comprobante de simulación académica · Pedido ' + pedido.id + '</small></div><div><small class="muted">Fecha: ' + new Date(pedido.fecha).toLocaleString("es-CO") + "<br>Pago: " + (metodos[pedido.metodo] || "Simulado") + "</small></div></div>" +
     '<table><thead><tr><th>Servicio</th><th class="n">Cant.</th><th class="n">Valor</th></tr></thead><tbody>' + it.map(function (i) {
       return "<tr><td>" + i.p.nombre + '</td><td class="n">' + i.qty + '</td><td class="n">' + ANACO.fmt(i.p.precio * i.qty) + "</td></tr>";
     }).join("") + "</tbody></table>" +
