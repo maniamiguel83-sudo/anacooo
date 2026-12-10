@@ -373,29 +373,30 @@ input[type=range]{width:100%;accent-color:var(--green)}
   .nav,.footer,.ga-monitor,.no-print,.toast{display:none!important}
   .glass{background:#fff;border-color:#999;box-shadow:none}
   .muted,.invoice td,.invoice th{color:#000}
-}/* === CORRECCIÓN DE CLICS EN VER DETALLES === */
-.servicio-card,
-.card-servicio,
-[class*="servicio"] .card {
+/* === CORRECCIÓN DE CLICS EN TARJETAS DE SERVICIOS (.card-prod) === */
+.card-prod.tilt,
+.card-prod.tilt:hover {
   transform: none !important;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
 }
 
-.servicio-card::before,
-.servicio-card::after,
-.card-servicio::before,
-.card-servicio::after {
+.card-prod .tilt-in {
+  transform: none !important;
+}
+
+.card-prod::before,
+.card-prod::after,
+.card-prod .tilt-in::before,
+.card-prod .tilt-in::after {
   pointer-events: none !important;
 }
 
-.servicio-card a,
-.servicio-card button,
-.card-servicio a,
-.card-servicio button,
-[class*="servicio"] a,
-[class*="servicio"] button {
+.card-prod a,
+.card-prod button,
+.card-actions a,
+.card-actions button {
   position: relative !important;
-  z-index: 20 !important;
+  z-index: 25 !important;
   pointer-events: auto !important;
   cursor: pointer !important;
+}
 }
