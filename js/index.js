@@ -1,4 +1,4 @@
-/* ANACO · Lógica de la portada: demo, catálogo, vlogs, contacto */
+/* ANACO · Lógica de la portada: demo, catálogo, blog analítico, pestañas ejecutivas, contacto */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -146,118 +146,92 @@
     sel.innerHTML = '<option value="">Selecciona un servicio</option>' + ANACO.PRODUCTOS.map(function (p) { return '<option value="' + p.id + '">' + p.nombre + "</option>"; }).join("");
   })();
 
-  /* ============ 3. REPRODUCTOR DE CÁPSULAS ============ */
-  (function vlogs() {
-    var cv = $("#vlog-canvas"); if (!cv) return;
-    var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-    var EPS = [
-      { id: "VLG-01", t: "Cómo interpretar el margen de error y el cono de incertidumbre", d: 150,
-        r: "Qué significa un MAPE de 3,8 % y por qué la banda de una proyección se ensancha con el horizonte.",
-        g: [[0, "Una proyección no es una promesa: es la mejor estimación con un rango."], [25, "Primero miramos lo que ya pasó: la línea blanca son datos observados."], [55, "Desde hoy, la línea verde es la proyección del modelo."], [85, "El cono muestra el rango probable. Cuanto más lejos, más ancho."], [115, "MAPE ±3,8 % quiere decir que, en pruebas pasadas, el error promedio fue de ese tamaño."], [138, "Decide con el rango, no solo con el punto central."]] },
-      { id: "VLG-02", t: "Exportaciones del país vs. ventas y costos de tu empresa", d: 130,
-        r: "Por qué una tendencia nacional no equivale al resultado de tu empresa y cómo cruzar ambas lecturas.",
-        g: [[0, "Que el país exporte más no significa que tu empresa venda más."], [28, "Las barras de la izquierda son las exportaciones nacionales de la partida."], [58, "Las de la derecha son tus ventas y tus costos."], [90, "Si el costo sube más que el precio, el margen se estrecha aunque el mercado crezca."], [115, "Compara siempre tendencia nacional, tu venta y tu costo."]] },
-      { id: "VLG-03", t: "Checklist de datos antes de proyectar mercados", d: 110,
-        r: "Seis verificaciones rápidas para confiar en los datos antes de usarlos en un modelo.",
-        g: [[0, "Antes de proyectar, revisa seis cosas."], [18, "Uno: la fuente es oficial y tiene fecha de publicación."], [36, "Dos: la partida arancelaria es la correcta."], [54, "Tres: las unidades son consistentes."], [72, "Cuatro: no hay meses faltantes."], [90, "Cinco y seis: cruzaste dos fuentes y alguien más revisó el resultado."]] }
-    ];
-    var cur = 0, t = 0, playing = false, last = 0, done = false;
-    var elEps = $("#vlog-eps"), elPlay = $("#vlog-play"), elSeek = $("#vlog-seek"), elTime = $("#vlog-time"), elRes = $("#vlog-resumen"), elScr = $("#vlog-script");
-    var mmss = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
-    elEps.innerHTML = EPS.map(function (e, i) { return '<button type="button" class="ep' + (i ? "" : " is-active") + '" data-i="' + i + '"><strong>' + e.t + "</strong><small>" + e.id + " · " + mmss(e.d) + "</small></button>"; }).join("");
-    function info() {
-      var e = EPS[cur]; elRes.textContent = e.r;
-      elScr.innerHTML = e.g.map(function (l, i) { return '<p data-k="' + i + '"><b>' + mmss(l[0]) + "</b> · " + l[1] + "</p>"; }).join("");
-      elSeek.max = e.d;
-    }
-    function line() { var e = EPS[cur], k = 0; e.g.forEach(function (l, i) { if (t >= l[0]) k = i; }); return k; }
-    function wrap(text, mw) {
-      var w = text.split(" "), ls = [], c = ""; w.forEach(function (x) { var tt = c ? c + " " + x : x; if (ctx.measureText(tt).width > mw && c) { ls.push(c); c = x; } else c = tt; }); ls.push(c); return ls;
-    }
-    function scene0(p) {
-      var L = 70, R = W - 50, T = 90, B = H - 150, n = 24, i;
-      var f = function (i) { return 0.5 + 0.16 * Math.sin(i / 3.2) + 0.012 * i; };
-      var X = function (i) { return L + (R - L) * i / (n - 1); }, Y = function (v) { return B - (B - T) * (v - 0.2) / 0.9; };
-      var kh = Math.min(1, p / 0.3) * 13, kf = Math.max(0, Math.min(1, (p - 0.3) / 0.5));
-      ctx.strokeStyle = "#F4F8FB"; ctx.lineWidth = 3; ctx.beginPath();
-      for (i = 0; i <= Math.min(12, kh); i++) { i ? ctx.lineTo(X(i), Y(f(i))) : ctx.moveTo(X(i), Y(f(i))); } ctx.stroke();
-      if (kf > 0) {
-        var steps = Math.floor(kf * 11), up = [], lo = [];
-        for (i = 0; i <= steps; i++) { var v = f(12 + i), pc = 0.038 * 3.2 * i / 11; up.push([X(12 + i), Y(v * (1 + pc))]); lo.push([X(12 + i), Y(v * (1 - pc))]); }
-        ctx.fillStyle = "rgba(0,140,158,.35)"; ctx.beginPath(); up.forEach(function (q, k) { k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
-        lo.slice().reverse().forEach(function (q) { ctx.lineTo(q[0], q[1]); }); ctx.closePath(); ctx.fill(); ctx.strokeStyle = "#35d3e6"; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.strokeStyle = "#2de29a"; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath();
-        for (i = 0; i <= steps; i++) { i ? ctx.lineTo(X(12 + i), Y(f(12 + i))) : ctx.moveTo(X(12 + i), Y(f(12 + i))); } ctx.stroke(); ctx.setLineDash([]);
+  /* ============ 3. BLOG ANALÍTICO Y LECTOR EN MODAL ============ */
+  (function blog() {
+    var grid = $("#blog-grid"), modal = $("#blog-modal");
+    if (!grid || !modal) return;
+    var ARTICLES = {
+      "ART-01": {
+        id: "ART-01",
+        tag: "Rigor Estadístico",
+        tagClass: "tag",
+        time: "4 min de lectura",
+        title: "Cómo interpretar el margen de error (MAPE/WAPE) y el cono de incertidumbre en exportaciones",
+        html:
+          "<p>En comercio exterior ningún modelo serio puede prometer un número exacto a seis meses vista. Factores climáticos, logística portuaria y variaciones arancelarias generan volatilidad real. Por eso ANACO no vende certezas absolutas: entrega proyecciones acompañadas de su historial de error medido con validación temporal retrospectiva.</p>" +
+          "<h4>1. Qué significan MAPE y WAPE en la práctica</h4>" +
+          "<ul><li><strong>MAPE (Error Porcentual Absoluto Medio):</strong> muestra, en promedio, cuánto se desvió el modelo en pruebas pasadas frente a datos reales observados (por ejemplo, ±3,8 % en el ejercicio del sandbox).</li>" +
+          "<li><strong>WAPE (Error Porcentual Absoluto Ponderado):</strong> pondera el error por volumen exportado, evitando que meses de despacho muy bajo distorsionen la lectura. En su hoja de ruta técnica, ANACO valida mejoras de al menos 10 % en WAPE frente a modelos base de referencia.</li></ul>" +
+          "<h4>2. Cómo leer el cono de incertidumbre antes de cerrar un negocio</h4>" +
+          "<ul><li><strong>Horizonte cercano (meses 1–2):</strong> la banda es más estrecha porque el modelo recoge la inercia reciente de embarques y precios FOB.</li>" +
+          "<li><strong>Horizonte extendido (meses 4–6):</strong> el cono se ensancha de forma natural; negocia cláusulas de ajuste o coberturas considerando el límite inferior de la banda, no únicamente la línea central.</li></ul>" +
+          '<div class="blog-takeaway"><strong>Regla práctica ANACO:</strong> evalúa si tu operación sigue siendo rentable en el borde inferior del cono antes de comprometer volumen o precio fijo con un comprador internacional.</div>'
+      },
+      "ART-02": {
+        id: "ART-02",
+        tag: "Rentabilidad Pyme",
+        tagClass: "tag green",
+        time: "5 min de lectura",
+        title: "Exportaciones agregadas de Colombia vs. ventas y márgenes reales de tu pyme",
+        html:
+          "<p>Uno de los errores más frecuentes al analizar mercados externos es asumir que, si las exportaciones nacionales de una partida arancelaria crecen, cualquier empresa del sector aumentará automáticamente sus utilidades. La realidad operativa exige separar las capas de análisis.</p>" +
+          "<h4>1. Separación analítica en tres niveles</h4>" +
+          "<ul><li><strong>Exportaciones históricas de Colombia (DIAN / DANE):</strong> reflejan la oferta agregada del país, estacionalidad nacional y comportamiento de grandes y pequeños jugadores.</li>" +
+          "<li><strong>Importaciones del mercado destino (TradeMap / UN Comtrade):</strong> muestran la demanda total del país comprador, precios internacionales de referencia y competencia frente a otros orígenes.</li>" +
+          "<li><strong>Ventas y costos propios de tu empresa:</strong> responden a tu estructura real de materia prima, empaque, flete interno, puerto y tasa de cambio.</li></ul>" +
+          "<h4>2. El cruce que protege el margen</h4>" +
+          "<p>Incluso en mercados con demanda creciente, si tu costo FOB por tonelada sube más rápido que el precio FOB internacional proyectado, el margen bruto se comprime. Al cruzar la proyección de precios con tus costos propios en escenarios (−8 %, base y +8 %), identificas a tiempo qué referencias priorizar.</p>" +
+          '<div class="blog-takeaway"><strong>Regla práctica ANACO:</strong> nunca apruebes un despacho solo con cifras macro país; valida siempre tu costo FOB unitario contra el escenario pesimista (−8 %) en el simulador.</div>'
+      },
+      "ART-03": {
+        id: "ART-03",
+        tag: "Calidad de Datos",
+        tagClass: "tag",
+        time: "4 min de lectura",
+        title: "Checklist de calidad de datos antes de proyectar nuevos destinos",
+        html:
+          "<p>Un modelo predictivo es tan confiable como los registros históricos con los que se entrena. Antes de proyectar demanda o evaluar tres mercados destino para cacao, frutas frescas o procesadas, flores, confecciones o manufacturas seleccionadas, verifica esta lista de control:</p>" +
+          "<h4>Lista de verificación previa (6 puntos)</h4>" +
+          "<ul><li><strong>1. Fuente oficial con fecha de corte:</strong> confirma si cada serie proviene de DIAN, DANE, TradeMap o UN Comtrade y registra su última fecha de actualización.</li>" +
+          "<li><strong>2. Partida arancelaria exacta:</strong> valida el código armonizado (6 a 10 dígitos) para no mezclar producto fresco con procesado o subproductos.</li>" +
+          "<li><strong>3. Consistencia de unidades:</strong> unifica kilogramos netos vs. toneladas métricas y valores FOB en USD antes de calcular precios implícitos (USD/t).</li>" +
+          "<li><strong>4. Continuidad temporal sin vacíos ocultos:</strong> distingue entre un mes con cero despachos reales y un mes faltante por rezago en el reporte aduanero.</li>" +
+          "<li><strong>5. Separación de devoluciones y muestras:</strong> excluye envíos sin valor comercial que distorsionan el precio promedio unitario.</li>" +
+          "<li><strong>6. Validación humana antes de decidir:</strong> recuerda que los plazos de entrega de ANACO inician cuando los datos están completos y validados junto con un analista.</li></ul>" +
+          '<div class="blog-takeaway"><strong>Regla práctica ANACO:</strong> dedicar 30 minutos a depurar unidades y partidas arancelarias evita errores de cálculo de dos dígitos en tus proyecciones de margen.</div>'
       }
-      ctx.fillStyle = "#94A8BE"; ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillText("Observado", L, 70); ctx.fillStyle = "#2DE29A"; ctx.fillText("Proyección", X(12) + 10, 70);
-      if (p > 0.8) { ctx.fillStyle = "#35D3E6"; ctx.fillText("MAPE ±3,8 %", R - 130, 70); }
+    };
+    var mTag = $("#blog-modal-tag"), mTime = $("#blog-modal-time"), mTitle = $("#blog-modal-title"), mBody = $("#blog-modal-body");
+    var lastOpener = null;
+
+    function openArticle(id, opener) {
+      var art = ARTICLES[id]; if (!art) return;
+      lastOpener = opener || null;
+      mTag.className = art.tagClass; mTag.textContent = art.tag;
+      mTime.textContent = art.time;
+      mTitle.textContent = art.title;
+      mBody.innerHTML = art.html;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("#blog-modal-close").focus();
+      ANACO.track("select_content", { content_type: "blog_article", content_id: art.id });
     }
-    function scene1(p) {
-      var g = Math.min(1, p / 0.5), g2 = Math.max(0, Math.min(1, (p - 0.35) / 0.5)), base = H - 150, i;
-      ctx.font = "600 18px 'Segoe UI',sans-serif"; ctx.fillStyle = "#94A8BE"; ctx.fillText("Exportaciones del país", 80, 80); ctx.fillText("Tu empresa", W / 2 + 60, 80);
-      var nat = [0.45, 0.55, 0.7, 0.85], ven = [0.4, 0.46, 0.5, 0.52], cos = [0.3, 0.37, 0.45, 0.5];
-      for (i = 0; i < 4; i++) {
-        ctx.fillStyle = "#008C9E"; var h = nat[i] * 260 * g; ctx.fillRect(90 + i * 100, base - h, 60, h);
-        ctx.fillStyle = "#00A86B"; h = ven[i] * 260 * g2; ctx.fillRect(W / 2 + 60 + i * 100 - 0, base - h, 34, h);
-        ctx.fillStyle = "#F5B942"; h = cos[i] * 260 * g2; ctx.fillRect(W / 2 + 98 + i * 100, base - h, 34, h);
-      }
-      ctx.fillStyle = "#94A8BE"; ctx.font = "14px 'Segoe UI',sans-serif"; ctx.fillText("Verde: ventas · Ámbar: costos", W / 2 + 60, base + 30);
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
     }
-    function scene2(p) {
-      var items = ["Fuente oficial con fecha", "Partida arancelaria correcta", "Unidades consistentes", "Sin meses faltantes", "Dos fuentes cruzadas", "Revisión humana"], i;
-      ctx.font = "600 26px 'Segoe UI',sans-serif";
-      for (i = 0; i < items.length; i++) {
-        var on = p > (i + 0.4) / 6.2, y = 120 + i * 52;
-        ctx.strokeStyle = on ? "#2DE29A" : "#94A8BE"; ctx.lineWidth = 2.5; ctx.strokeRect(100, y - 24, 32, 32);
-        if (on) { ctx.beginPath(); ctx.moveTo(106, y - 8); ctx.lineTo(115, y + 1); ctx.lineTo(127, y - 17); ctx.stroke(); }
-        ctx.fillStyle = on ? "#F4F8FB" : "#94A8BE"; ctx.fillText(items[i], 156, y);
-      }
-    }
-    function draw() {
-      var e = EPS[cur], p = Math.min(1, t / e.d), g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#050E1A"); g.addColorStop(1, "#0B2545"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(53,211,230,.07)"; ctx.lineWidth = 1; var k;
-      for (k = 0; k < W; k += 48) { ctx.beginPath(); ctx.moveTo(k, 0); ctx.lineTo(k, H); ctx.stroke(); }
-      for (k = 0; k < H; k += 48) { ctx.beginPath(); ctx.moveTo(0, k); ctx.lineTo(W, k); ctx.stroke(); }
-      ctx.fillStyle = "#35D3E6"; ctx.font = "700 20px 'Segoe UI',sans-serif"; ctx.fillText("ANACO · " + e.id, 40, 44);
-      [scene0, scene1, scene2][cur](p);
-      var cap = e.g[line()][1]; ctx.font = "600 26px 'Segoe UI',sans-serif";
-      var ls = wrap(cap, W - 120), by = H - 40 - (ls.length - 1) * 32;
-      ctx.fillStyle = "rgba(5,14,26,.82)"; ctx.fillRect(40, by - 34, W - 80, ls.length * 32 + 22);
-      ctx.fillStyle = "#F4F8FB"; ls.forEach(function (l, i) { ctx.fillText(l, 60, by + i * 32); });
-      ctx.fillStyle = "rgba(148,168,190,.78)"; ctx.font = "13px 'Segoe UI',sans-serif"; ctx.fillText("Cápsula ilustrativa · datos de demostración", W - 310, 44);
-      if (!playing) {
-        ctx.fillStyle = "rgba(5,14,26,.45)"; ctx.fillRect(0, 0, W, H - 150);
-        ctx.fillStyle = "#00A86B"; ctx.beginPath(); ctx.arc(W / 2, (H - 150) / 2, 44, 0, 7); ctx.fill();
-        ctx.fillStyle = "#03150e"; ctx.beginPath(); ctx.moveTo(W / 2 - 12, (H - 150) / 2 - 20); ctx.lineTo(W / 2 + 22, (H - 150) / 2); ctx.lineTo(W / 2 - 12, (H - 150) / 2 + 20); ctx.fill();
-      }
-    }
-    var lastLine = -1;
-    function tick(now) {
-      if (playing) {
-        t += (now - last) / 1000;
-        if (t >= EPS[cur].d) { t = EPS[cur].d; playing = false; if (!done) { done = true; ANACO.track("vlog_complete", { episode_id: EPS[cur].id, episode_title: EPS[cur].t }); } elPlay.textContent = "↻ Repetir"; }
-      }
-      last = now; draw();
-      elSeek.value = t; elTime.textContent = mmss(t) + " / " + mmss(EPS[cur].d);
-      var l = line(); if (l !== lastLine) { lastLine = l; [].forEach.call(elScr.children, function (c, i) { c.classList.toggle("on", i === l); }); }
-      requestAnimationFrame(tick);
-    }
-    function play() {
-      if (t >= EPS[cur].d) { t = 0; done = false; }
-      playing = true; last = performance.now(); elPlay.textContent = "❚❚ Pausar";
-      ANACO.track("vlog_play", { episode_id: EPS[cur].id, episode_title: EPS[cur].t, progress_pct: Math.round(t / EPS[cur].d * 100) });
-    }
-    function pause() { playing = false; elPlay.textContent = "▶ Reproducir"; ANACO.track("vlog_pause", { episode_id: EPS[cur].id, progress_pct: Math.round(t / EPS[cur].d * 100) }); }
-    function toggle() { playing ? pause() : play(); }
-    elPlay.addEventListener("click", toggle); cv.addEventListener("click", toggle);
-    elSeek.addEventListener("input", function () { t = +elSeek.value; done = false; });
-    elEps.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-i]"); if (!b) return; cur = +b.dataset.i; t = 0; done = false; playing = false; lastLine = -1;
-      [].forEach.call(elEps.children, function (c) { c.classList.toggle("is-active", c === b); }); elPlay.textContent = "▶ Reproducir"; info();
-      ANACO.track("vlog_select", { episode_id: EPS[cur].id, episode_title: EPS[cur].t });
+
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-read]"); if (!btn) return;
+      openArticle(btn.dataset.read, btn);
     });
-    info(); requestAnimationFrame(tick);
+    $("#blog-modal-close").addEventListener("click", closeModal);
+    $("#blog-modal-done").addEventListener("click", closeModal);
+    $("#blog-modal-demo").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
   })();
 
   /* ============ 4. CONTACTO SIMULADO (sin guardar ni enviar datos personales) ============ */

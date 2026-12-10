@@ -16,7 +16,7 @@ Esta tienda web corresponde a una **simulación académica**: **no hay servidor,
 ## Estructura
 ```
 anaco-tienda/
-├── index.html        Portada: hero 3D, demo, catálogo, ejes, comparativa, presentación ejecutiva, vlogs, reseñas, equipo, contacto
+├── index.html        Portada: hero 3D, demo, catálogo, ejes, comparativa, presentación ejecutiva, blog analítico, reseñas, directivos, contacto
 ├── producto.html     Detalle dinámico (?id=ANA-001 … ANA-005)
 ├── carrito.html      Cantidades, cupón ANUAL8 (8 %) y resumen de ahorro
 ├── checkout.html     Checkout en 2 pasos (simulación académica → pasarela de pago simulada)
@@ -57,18 +57,17 @@ Mientras el ID siga siendo `G-XXXXXXXXXX`, el sitio funciona en **modo simulaci�
 |---|---|
 | `page_view` | Todas las páginas (automático) |
 | `view_section` | Portada, una vez por sección (`section_id`) |
-| `select_content` | Botones principales del hero |
+| `select_content` | Botones principales del hero, pestañas del proyecto y artículos del blog |
 | `demo_select_partida`, `demo_change_view`, `demo_simulate` | Demo interactiva |
 | `view_item_list`, `filter_catalog`, `select_item` | Catálogo |
 | `view_item`, `add_to_cart`, `remove_from_cart` | Detalle, catálogo y carrito |
 | `view_cart`, `apply_coupon` | Carrito |
 | `begin_checkout`, `add_shipping_info`, `add_payment_info` | Checkout |
 | `purchase` | Gracias (una sola vez por `transaction_id`) |
-| `vlog_select`, `vlog_play`, `vlog_pause`, `vlog_complete` | Cápsulas |
 | `generate_lead` | Formulario de contacto simulado |
 
 Moneda: `COP`. Los artículos llevan `item_id`, `item_name`, `item_brand`, `item_category` (SaaS o Servicio), `item_category2`, `price` y `quantity`.
-Sugerencia de dimensiones personalizadas (ámbito evento): `partida`, `vista`, `episode_id`, `section_id`, `servicio_interes`.
+Sugerencia de dimensiones personalizadas (ámbito evento): `partida`, `vista`, `section_id`, `servicio_interes`.
 
 ### Privacidad
 - Ningún parámetro de evento incluye nombre, correo, NIT ni mensajes de formularios.

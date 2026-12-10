@@ -12,7 +12,7 @@
   <a class="brand" href="index.html"><span class="brand-mark"></span><span class="t">ANACO</span></a>
   <nav class="nav-links" aria-label="Principal">
     <a href="#demo">Demo</a><a href="#catalogo">Servicios</a><a href="#como-funciona">Ejes</a>
-    <a href="#por-que">Comparativa</a><a href="#proyecto">Proyecto</a><a href="#vlogs">Vlogs</a>
+    <a href="#por-que">Comparativa</a><a href="#proyecto">Proyecto</a><a href="#blog">Blog</a>
     <a href="#resenas">Escenarios</a><a href="#equipo">Directivos</a><a href="#contacto">Contacto</a>
     <a class="cart-link" href="carrito.html">Carrito <span class="badge" data-cart-count>0</span></a>
   </nav>
@@ -287,25 +287,56 @@
   </div>
 </div></section>
 
-<section class="section" id="vlogs" data-section="vlogs"><div class="container">
-  <div class="section-head"><h2>Vlogs y cápsulas ANACO</h2><p>Tres cápsulas cortas, animadas en el navegador, sobre cómo leer una proyección sin dejarte engañar por ella.</p><p style="margin-top:.7rem"><span class="academic-note">Cápsulas ilustrativas · contenido académico</span></p></div>
-  <div class="vlog">
-    <div class="glass player">
-      <canvas id="vlog-canvas" width="960" height="540" aria-label="Reproductor de cápsulas animadas"></canvas>
-      <div class="player-bar">
-        <button class="btn btn-primary btn-sm" id="vlog-play" type="button">▶ Reproducir</button>
-        <input type="range" id="vlog-seek" min="0" max="100" value="0" step="0.1" aria-label="Posición de la cápsula">
-        <span class="time" id="vlog-time">0:00 / 0:00</span>
+<section class="section" id="blog" data-section="blog"><div class="container">
+  <div class="section-head">
+    <h2>Blog Analítico y Artículos Técnicos</h2>
+    <p>Guías editoriales del Plan de Marketing de Contenidos de ANACO para leer proyecciones con rigor estadístico, distinguir datos macro de márgenes reales y preparar series históricas sin errores.</p>
+    <p style="margin-top:.7rem"><span class="academic-note">Artículos técnicos ilustrativos · contenido académico</span></p>
+  </div>
+  <div class="blog-grid tilt-scene" id="blog-grid">
+    <article class="glass blog-card tilt">
+      <div class="tilt-in">
+        <div class="blog-meta"><span class="tag">Rigor Estadístico</span><span class="blog-read">4 min de lectura</span></div>
+        <h3>Cómo interpretar el margen de error (MAPE/WAPE) y el cono de incertidumbre en exportaciones</h3>
+        <p>Por qué ANACO no promete certezas absolutas y cómo leer intervalos de confianza antes de negociar precios o cerrar un contrato internacional.</p>
+        <div><button class="btn btn-ghost btn-sm" type="button" data-read="ART-01">Leer artículo</button></div>
       </div>
-    </div>
-    <div class="glass demo-panel">
-      <div class="ep-list" id="vlog-eps"></div>
-      <h3 style="font-size:1rem;margin-bottom:.4rem">Resumen y guion</h3>
-      <p class="muted" id="vlog-resumen" style="font-size:.9rem;margin-bottom:.6rem"></p>
-      <div class="script" id="vlog-script"></div>
-    </div>
+    </article>
+    <article class="glass blog-card tilt">
+      <div class="tilt-in">
+        <div class="blog-meta"><span class="tag green">Rentabilidad Pyme</span><span class="blog-read">5 min de lectura</span></div>
+        <h3>Exportaciones agregadas de Colombia vs. ventas y márgenes reales de tu pyme</h3>
+        <p>Diferencia metodológica entre las cifras macroeconómicas (DANE/DIAN/TradeMap) y el cálculo de costos FOB y márgenes propios del exportador.</p>
+        <div><button class="btn btn-ghost btn-sm" type="button" data-read="ART-02">Leer artículo</button></div>
+      </div>
+    </article>
+    <article class="glass blog-card tilt">
+      <div class="tilt-in">
+        <div class="blog-meta"><span class="tag">Calidad de Datos</span><span class="blog-read">4 min de lectura</span></div>
+        <h3>Checklist de calidad de datos antes de proyectar nuevos destinos</h3>
+        <p>Guía práctica para preparar históricos de cacao, frutas, flores y confecciones evitando fallos de unidades, partidas o meses faltantes.</p>
+        <div><button class="btn btn-ghost btn-sm" type="button" data-read="ART-03">Leer artículo</button></div>
+      </div>
+    </article>
   </div>
 </div></section>
+
+<div class="modal-backdrop" id="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" hidden>
+  <article class="glass modal-dialog">
+    <div class="modal-head">
+      <div>
+        <div class="blog-meta"><span class="tag" id="blog-modal-tag"></span><span class="blog-read" id="blog-modal-time"></span></div>
+        <h3 id="blog-modal-title"></h3>
+      </div>
+      <button class="modal-close" id="blog-modal-close" type="button" aria-label="Cerrar artículo">✕</button>
+    </div>
+    <div class="modal-body" id="blog-modal-body"></div>
+    <div class="modal-actions">
+      <a class="btn btn-primary btn-sm" href="#demo" id="blog-modal-demo">Probar en ANACO 360 Sandbox</a>
+      <button class="btn btn-ghost btn-sm" type="button" id="blog-modal-done">Cerrar lectura</button>
+    </div>
+  </article>
+</div>
 
 <section class="section" id="resenas" data-section="resenas"><div class="container">
   <div class="section-head"><h2>Reseñas y escenarios de prueba</h2><p>Casos ilustrativos de sectores no tradicionales para practicar la lectura de escenarios. No representan clientes reales ni resultados garantizados.</p></div>
